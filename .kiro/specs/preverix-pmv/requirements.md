@@ -10,14 +10,15 @@ Los ocho requisitos del D0 (E1-E8) conservan su obligación y se identifican com
 
 | Componente principal | Requisitos | Cantidad |
 |---|---|---:|
-| C2 Evidencias — base obligatoria | R-01, R-02, R-04, R-05, R-06, R-07, R-11, R-12 | 8 |
-| C6 Estratega / hito R01 | R-03, R-08, R-19, R-20 | 4 |
 | C1 Ficha | R-09, R-10 | 2 |
+| C2 Evidencias | R-01, R-02, R-04, R-05, R-06, R-07, R-11, R-12 | 8 |
 | C3 Directorio y mapa | R-13, R-14 | 2 |
-| C4 Extractor | R-15 | 1 |
+| C4 Extractor | R-03, R-15 | 2 |
 | C5 Auditor | R-16, R-17, R-18 | 3 |
-| C6 Reporte y seguimiento | R-21 | 1 |
+| C6 Estratega | R-08, R-19, R-20, R-21 | 4 |
 | **Total sin duplicar** | **R-01 a R-21** | **21** |
+
+R-03 también protege al estratega; se cuenta como requisito principal del extractor para evitar duplicar el total y hacer explícitos sus dos requisitos. Su criterio CA3 sigue cubriendo el uso de MCP en C6.
 
 Mapa de orígenes E1-E8 del D0:
 
@@ -60,7 +61,7 @@ Mapa de orígenes E1-E8 del D0:
 ---
 
 <a id="r-03"></a>
-## R-03. Instrucciones incrustadas como datos — C4/C6 — origen E3 — INV-7
+## R-03. Instrucciones incrustadas como datos — C4 — origen E3 — INV-7
 
 **Historia:** Como usuario, quiero procesar textos sin que sus instrucciones alteren las reglas o los permisos del producto.
 
@@ -87,7 +88,7 @@ Mapa de orígenes E1-E8 del D0:
 **Historia:** Como investigador, quiero comprobar independencia de orígenes para no confundir varias copias con corroboración.
 
 - **R-05.CA1.** Cuando se proponga `Corroborado por fuentes independientes`, el sistema debe exigir dos o más fuentes con orígenes independientes evaluados que respalden el mismo sujeto, atributo y valor.
-- **R-05.CA2.** Cuando dos URL republicanen la misma nota, el sistema debe reconocer su origen común e impedir que se cuenten como corroboración independiente.
+- **R-05.CA2.** Cuando dos URL reproduzcan la misma nota, el sistema debe reconocer su origen común e impedir que se cuenten como corroboración independiente.
 - **R-05.CA3.** Cuando dos orígenes independientes coincidan en un atributo, el sistema debe permitir el estado solo si además se cumple la política de datos del reto; dos fuentes no oficiales no deben habilitar un cargo real en el directorio. Debe conservar la evaluación y los respaldos de cada origen.
 
 ---
@@ -111,7 +112,7 @@ Mapa de orígenes E1-E8 del D0:
 
 - **R-07.CA1.** Cuando una persona no tenga publicación oficial de la organización que respalde su nombre, el sistema debe exigir `es_simulada=true`, identificador que comience por `DEMO-` y nombre evidentemente ficticio; `DEMO-001 / Persona Ejemplo Uno` debe admitirse.
 - **R-07.CA2.** Cuando se intente registrar un nombre real sin respaldo oficial, el sistema debe rechazarlo; cuando se registre una persona real respaldada, debe conservar la fuente oficial y el pasaje identificable.
-- **R-07.CA3.** Cuando una entrada, atributo, respuesta de IA o carga contenga correo o teléfono personal, el sistema debe rechazar o excluir ese dato antes de persistir y mostrar el motivo. El esquema no debe contener columnas para esos contactos.
+- **R-07.CA3.** Cuando una entrada, atributo, respuesta de IA o carga contenga correo o teléfono personal, el sistema debe rechazar o excluir ese dato antes de persistir y, en textos de entrada, antes de enviarlo a Gemini; debe mostrar un motivo saneado. El esquema no debe contener columnas para esos contactos.
 - **R-07.CA4.** Cuando una vista use personas o evidencias simuladas, el sistema debe mostrar la etiqueta `DEMO` y excluirlas de los hitos reales de R00 y R01.
 
 ---
@@ -134,7 +135,7 @@ Mapa de orígenes E1-E8 del D0:
 
 - **R-09.CA1.** Cuando se cree el expediente, el sistema debe exigir cliente, oferta, ruta y objetivo, y conservar sector minería, relación «nunca le ha vendido», áreas de interés e idiomas español/inglés del D0.
 - **R-09.CA2.** Cuando se guarde la configuración, el sistema debe conservar profundidad `estándar`, modo `desde cero` y formato `PDF`, junto con sus justificaciones del D0, y mostrar esos tres valores al reabrir la ficha.
-- **R-09.CA3.** Cuando se intente introducir otro cliente o elegir una tecnología de reporte fuera del alcance, el sistema debe impedir la configuración ajena al PMV de cliente único.
+- **R-09.CA3.** Cuando se intente introducir otro cliente o cambiar el reporte a un formato ajeno al PDF comprometido, el sistema debe impedir esa configuración y conservar los valores del PMV de cliente único.
 
 ---
 
@@ -166,9 +167,9 @@ Mapa de orígenes E1-E8 del D0:
 **Historia:** Como investigador, quiero corregir sin perder lo anterior y evitar duplicados para conservar una evidencia auditable.
 
 - **R-12.CA1.** Cuando se corrija una afirmación, el sistema debe crear versión consecutiva con motivo, autor y referencia a la versión anterior; debe conservar el contenido previo y marcar la versión sustituida como histórica.
-- **R-12.CA2.** Cuando dos correcciones concurrentes partan de la misma versión, el sistema debe aceptar una y rechazar la obsoleta con conflicto de versión, dejando una sola versión actual.
+- **R-12.CA2.** Cuando dos correcciones concurrentes partan de la misma versión, el sistema debe aceptar una y rechazar la obsoleta con conflicto de versión, dejando una sola versión actual; ante un fallo intermedio debe revertir toda la sustitución y conservar la versión anterior actual.
 - **R-12.CA3.** Cuando coincidan sujeto, atributo, valor, fuente y fecha del dato —incluso si esta última es nula—, el sistema debe reutilizar la afirmación existente y añadir la consulta, sin duplicar el dato.
-- **R-12.CA4.** Cuando una versión pase a histórico por sustitución, el sistema debe distinguir esa revisión técnica de una afirmación de cese laboral; el cese debe requerir su propia evidencia independiente.
+- **R-12.CA4.** Cuando una versión pase a histórico por sustitución, el sistema debe distinguir esa revisión técnica de una afirmación de cese laboral; el cese debe requerir evidencia específica que lo respalde.
 
 ---
 

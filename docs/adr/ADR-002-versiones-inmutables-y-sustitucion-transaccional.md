@@ -12,7 +12,7 @@ Cada fila de `afirmacion` representa una versión con serie, número, referencia
 
 La vista histórica identifica una sustitución técnica; no afirma que la persona dejó el cargo. Las fechas y el estado originales de la instantánea se conservan. Un cese laboral necesita una afirmación propia con evidencia. Deduplicación por huella canónica más cotejo de campos, incluyendo el caso de fecha nula, y nuevas filas en `consulta_fuente` para revisitas. `reporte_afirmacion` y `accion_afirmacion` citan ID de versiones concretas.
 
-Referencias: [R-12](../../.kiro/specs/preverix-pmv/requirements.md#r-12), [D-05](../../.kiro/specs/preverix-pmv/design.md#d-05), [D-12](../../.kiro/specs/preverix-pmv/design.md#d-12) y tarea T-05.
+Referencias: [R-12](../../.kiro/specs/preverix-pmv/requirements.md#r-12), [D-05](../../.kiro/specs/preverix-pmv/design.md#d-05), [D-12](../../.kiro/specs/preverix-pmv/design.md#d-12) y tareas T-05/T-11/T-29.
 
 ## Alternativas descartadas
 

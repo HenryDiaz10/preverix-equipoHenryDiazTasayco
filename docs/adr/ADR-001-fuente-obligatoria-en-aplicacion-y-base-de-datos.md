@@ -10,7 +10,7 @@ PREVERIX orienta decisiones comerciales para FRP/PRFV en Las Bambas. Una afirmac
 
 Aplicar la restricción en ambas capas. `AfirmacionService` valida fuente existente, pasaje, localizador, estado, política de datos y aprobación humana; MySQL exige `afirmacion.fuente_id NOT NULL` y clave foránea con `ON DELETE RESTRICT`. La fuente primaria es obligatoria incluso cuando se añaden respaldos por `afirmacion_fuente`. Las inferencias guardan fuentes de contexto y se muestran como inferencias. Un candidato sin respaldo permanece rechazado o pendiente de revisión fuera de las afirmaciones.
 
-Referencia ejecutable futura: [R-01](../../.kiro/specs/preverix-pmv/requirements.md#r-01), [D-01](../../.kiro/specs/preverix-pmv/design.md#d-01) y tarea T-03. Una fuente existente no basta: PHP verifica oficialidad y que la cita respalde el atributo; la FK solo prueba existencia referencial.
+Referencia ejecutable futura: [R-01](../../.kiro/specs/preverix-pmv/requirements.md#r-01), [D-01](../../.kiro/specs/preverix-pmv/design.md#d-01) y tareas T-05/T-13. Una fuente existente no basta: PHP verifica oficialidad y que la cita respalde el atributo; la FK solo prueba existencia referencial.
 
 ## Alternativas descartadas
 
