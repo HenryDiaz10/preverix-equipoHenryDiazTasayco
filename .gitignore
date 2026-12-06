@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+vendor/
+node_modules/
+logs/
+*.log
+uploads/
+exports/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
