@@ -27,8 +27,8 @@ CREATE TABLE fuente (
  es_oficial_validada BOOLEAN NOT NULL DEFAULT FALSE,
  origen_independiente VARCHAR(100) NOT NULL,
  CHECK (es_demo IN (0,1) AND es_oficial_validada IN (0,1)),
- CHECK ((es_demo=1 AND codigo LIKE 'DEMO-%' AND es_oficial_validada=0) OR
-        (es_demo=0 AND codigo NOT LIKE 'DEMO-%' AND es_oficial_validada=1)),
+ CHECK ((es_demo=1 AND BINARY codigo LIKE 'DEMO-%' AND es_oficial_validada=0) OR
+        (es_demo=0 AND BINARY codigo NOT LIKE 'DEMO-%' AND es_oficial_validada=1)),
  CHECK (CHAR_LENGTH(TRIM(referencia)) > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -45,7 +45,7 @@ CREATE TABLE cargo (
  UNIQUE(id,organizacion_id),
  FOREIGN KEY (organizacion_id) REFERENCES organizacion(id),
  CHECK (es_demo IN (0,1)),
- CHECK (es_demo=0 OR codigo LIKE 'DEMO-%'),
+ CHECK (es_demo=0 OR BINARY codigo LIKE 'DEMO-%'),
  CHECK (CHAR_LENGTH(TRIM(titulo_original)) > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -54,7 +54,7 @@ CREATE TABLE persona (
  codigo VARCHAR(40) NOT NULL UNIQUE,
  nombre VARCHAR(120) NOT NULL,
  es_demo BOOLEAN NOT NULL DEFAULT TRUE,
- CHECK (es_demo=1 AND codigo LIKE 'DEMO-%'),
+ CHECK (es_demo=1 AND BINARY codigo LIKE 'DEMO-%'),
  CHECK (nombre LIKE 'Persona Ejemplo %')
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -71,7 +71,7 @@ CREATE TABLE vinculo (
  FOREIGN KEY (persona_id) REFERENCES persona(id),
  FOREIGN KEY (cargo_id,organizacion_id) REFERENCES cargo(id,organizacion_id),
  CHECK (fecha_fin IS NULL OR fecha_inicio IS NULL OR fecha_fin >= fecha_inicio),
- CHECK (es_demo=1 AND codigo LIKE 'DEMO-%')
+ CHECK (es_demo=1 AND BINARY codigo LIKE 'DEMO-%')
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE afirmacion (
@@ -108,11 +108,11 @@ CREATE TABLE afirmacion (
  FOREIGN KEY (fuente_secundaria_id) REFERENCES fuente(id) ON DELETE RESTRICT,
  FOREIGN KEY (anterior_id) REFERENCES afirmacion(id) ON DELETE RESTRICT,
  CHECK ((organizacion_id IS NOT NULL)+(cargo_id IS NOT NULL)+(persona_id IS NOT NULL)=1),
- CHECK (estado_evidencia IN ('Confirmado por el cliente','Declarado por el profesional','Corroborado por fuentes independientes','Reportado por tercero','Sugerido por PREVERIX','Pendiente o en conflicto','Validado por el usuario')),
- CHECK (vigencia IN ('vigente con evidencia','vigencia pendiente','histórico')),
+ CHECK (BINARY estado_evidencia IN ('Confirmado por el cliente','Declarado por el profesional','Corroborado por fuentes independientes','Reportado por tercero','Sugerido por PREVERIX','Pendiente o en conflicto','Validado por el usuario')),
+ CHECK (BINARY vigencia IN ('vigente con evidencia','vigencia pendiente','histórico')),
  CHECK (version >= 1 AND es_historico IN (0,1) AND es_demo IN (0,1)),
  CHECK ((version=1 AND anterior_id IS NULL) OR (version>1 AND anterior_id IS NOT NULL)),
- CHECK (es_demo=0 OR codigo LIKE 'DEMO-%'),
+ CHECK (es_demo=0 OR BINARY codigo LIKE 'DEMO-%'),
  CHECK (CHAR_LENGTH(TRIM(valor)) > 0 AND CHAR_LENGTH(TRIM(texto_literal)) > 0),
  CHECK (estado_evidencia <> 'Sugerido por PREVERIX' OR CHAR_LENGTH(TRIM(COALESCE(razonamiento,'')))>0),
  CHECK (estado_evidencia <> 'Corroborado por fuentes independientes' OR (fuente_secundaria_id IS NOT NULL AND fuente_secundaria_id<>fuente_id)),
@@ -214,17 +214,17 @@ END$$
 
 CREATE TRIGGER afirmacion_inmutable BEFORE UPDATE ON afirmacion FOR EACH ROW
 BEGIN
- IF NOT(NEW.codigo <=> OLD.codigo) OR NOT(NEW.organizacion_id <=> OLD.organizacion_id)
- OR NOT(NEW.cargo_id <=> OLD.cargo_id) OR NOT(NEW.persona_id <=> OLD.persona_id)
- OR NOT(NEW.atributo <=> OLD.atributo) OR NOT(NEW.valor <=> OLD.valor)
- OR NOT(NEW.fuente_id <=> OLD.fuente_id) OR NOT(NEW.texto_literal <=> OLD.texto_literal)
- OR NOT(NEW.fuente_secundaria_id <=> OLD.fuente_secundaria_id)
- OR NOT(NEW.localizador <=> OLD.localizador) OR NOT(NEW.fecha_dato <=> OLD.fecha_dato)
- OR NOT(NEW.estado_evidencia <=> OLD.estado_evidencia) OR NOT(NEW.vigencia <=> OLD.vigencia)
- OR NOT(NEW.serie_id <=> OLD.serie_id) OR NEW.version<>OLD.version
- OR NOT(NEW.anterior_id <=> OLD.anterior_id) OR NEW.es_demo<>OLD.es_demo
- OR NOT(NEW.razonamiento <=> OLD.razonamiento) OR NEW.motivo_version<>OLD.motivo_version
- OR NEW.autor<>OLD.autor OR NEW.creada_en<>OLD.creada_en
+ IF NOT(BINARY NEW.codigo <=> BINARY OLD.codigo) OR NOT(BINARY NEW.organizacion_id <=> BINARY OLD.organizacion_id)
+ OR NOT(BINARY NEW.cargo_id <=> BINARY OLD.cargo_id) OR NOT(BINARY NEW.persona_id <=> BINARY OLD.persona_id)
+ OR NOT(BINARY NEW.atributo <=> BINARY OLD.atributo) OR NOT(BINARY NEW.valor <=> BINARY OLD.valor)
+ OR NOT(BINARY NEW.fuente_id <=> BINARY OLD.fuente_id) OR NOT(BINARY NEW.texto_literal <=> BINARY OLD.texto_literal)
+ OR NOT(BINARY NEW.fuente_secundaria_id <=> BINARY OLD.fuente_secundaria_id)
+ OR NOT(BINARY NEW.localizador <=> BINARY OLD.localizador) OR NOT(BINARY NEW.fecha_dato <=> BINARY OLD.fecha_dato)
+ OR NOT(BINARY NEW.estado_evidencia <=> BINARY OLD.estado_evidencia) OR NOT(BINARY NEW.vigencia <=> BINARY OLD.vigencia)
+ OR NOT(BINARY NEW.serie_id <=> BINARY OLD.serie_id) OR NEW.version<>OLD.version
+ OR NOT(BINARY NEW.anterior_id <=> BINARY OLD.anterior_id) OR NEW.es_demo<>OLD.es_demo
+ OR NOT(BINARY NEW.razonamiento <=> BINARY OLD.razonamiento) OR BINARY NEW.motivo_version<>BINARY OLD.motivo_version
+ OR BINARY NEW.autor<>BINARY OLD.autor OR NEW.creada_en<>OLD.creada_en
  OR OLD.es_historico=1 OR NEW.es_historico<>1 THEN
    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Afirmación inmutable: inserte una versión nueva; solo se permite marcar la actual como histórica';
  END IF;
@@ -242,4 +242,3 @@ BEGIN
  END IF;
 END$$
 DELIMITER ;
-

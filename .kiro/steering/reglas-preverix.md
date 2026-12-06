@@ -4,6 +4,8 @@ inclusion: always
 
 # Reglas PREVERIX
 
+> Perfil Día 3 (Documento 3, 2026-12-06): todas las personas son simuladas, sin excepción para personas reales en esta entrega. Todo cargo, vínculo, fuente o afirmación simulado lleva código DEMO- y etiqueta Simulado. El perfil de tablas/pantallas y las simplificaciones declaradas están en `docs/enmiendas-dia3.md`; prevalece sobre las alternativas futuras descritas en este archivo para implementar el núcleo de hoy.
+
 Fuente normativa del reto: Documento 1, secciones 2.5, 2.6 y 2.8, y Documento 2, sección 3.2. Se reproducen como reglas del producto; no son resultados de investigación.
 
 ## Seis reglas no negociables

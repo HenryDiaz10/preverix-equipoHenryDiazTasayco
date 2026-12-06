@@ -77,7 +77,7 @@ El esquema impone INV-1/2/3/4/5/6/8 con NOT NULL, FK, CHECK, índices y triggers
 & 'C:/xampp/php/php.exe' tests/http.php
 ```
 
-El primer comando crea una base temporal nueva, importa ambos SQL, ejecuta **44 comprobaciones** y elimina exclusivamente esa base temporal; requiere permisos de creación/eliminación de bases de prueba. No modifica la demostración. El segundo verifica **15 respuestas HTTP** en el puerto 8083 con el servidor iniciado; sus POST son intentos rechazados.
+El primer comando crea una base temporal nueva, importa ambos SQL, ejecuta **47 comprobaciones** y elimina exclusivamente esa base temporal; requiere permisos de creación/eliminación de bases de prueba. No modifica la demostración. El segundo verifica **15 respuestas HTTP** en el puerto 8083 con el servidor iniciado; sus POST son intentos rechazados.
 
 Resultados reales: [SQL y dominio](docs/pruebas-dia3.md), [HTTP](docs/pruebas-http-dia3.md), [bitácora con revisión visual](docs/bitacora-dia3.md). Auditoría manual en `database/auditoria-semilla.sql`. V1 en `database/prueba-v1-sin-fuente.sql`: debe devolver error 1048.
 

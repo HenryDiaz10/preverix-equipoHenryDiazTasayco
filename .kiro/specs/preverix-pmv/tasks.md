@@ -1,5 +1,7 @@
 # Tareas de implementación — PREVERIX PMV
 
+> Actualización Día 3, 2026-12-06: el estado actual y los pendientes están en la sección C de [bitácora D3](../../../docs/bitacora-dia3.md). El núcleo D3 (schema, seed, cuatro pantallas y verificación) está construido. La lista original de abajo corresponde al PMV completo; su frase «Ninguna tarea está ejecutada» registra el estado del Día 2 y no describe el avance actual. Las tareas globales parcialmente implementadas no se marcan completas. El perfil implementado se define en [enmiendas D3](../../../docs/enmiendas-dia3.md).
+
 Responsable: Henry Díaz Tasayco. Base: [design.md](design.md) y [requirements.md](requirements.md). Versión: Día 2.
 
 Ninguna tarea está ejecutada. Las tareas se ordenan por dependencia: infraestructura → modelo de datos → servicios de dominio → orquestación e IA → interfaz → reporte. Cada tarea indica sus requisitos asociados y su resultado de aceptación observable.
