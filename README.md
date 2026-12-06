@@ -72,7 +72,7 @@ Los alias español e inglés conservan la misma marca publicada. Las fuentes ofi
 
 El esquema impone INV-1/2/3/4/5/6/8 con NOT NULL, FK, CHECK, índices y triggers; [enmiendas del diseño](docs/enmiendas-dia3.md). PHP usa PDO y consultas preparadas, validación, escape HTML, CSRF, FOR UPDATE y transacciones. Identificadores SQL dinámicos proceden exclusivamente de listas cerradas. No hay columnas de correo/teléfono ni personas reales.
 
-## Verificación y video
+## Verificación
 
 ```powershell
 & 'C:/xampp/php/php.exe' tests/verificar.php
@@ -82,8 +82,6 @@ El esquema impone INV-1/2/3/4/5/6/8 con NOT NULL, FK, CHECK, índices y triggers
 El primer comando crea una base temporal nueva, importa ambos SQL, ejecuta **47 comprobaciones** y elimina exclusivamente esa base temporal; requiere permisos de creación/eliminación de bases de prueba. No modifica la demostración. El segundo verifica **15 respuestas HTTP** en el puerto 8083 con el servidor iniciado; sus POST son intentos rechazados.
 
 Resultados reales: [SQL y dominio](docs/pruebas-dia3.md), [HTTP](docs/pruebas-http-dia3.md), [bitácora con revisión visual](docs/bitacora-dia3.md). Auditoría manual en `database/auditoria-semilla.sql`. V1 en `database/prueba-v1-sin-fuente.sql`: debe devolver error 1048.
-
-[Guion completo del video: preparación, valores, enlaces y tiempos](docs/guion-video-dia3.md). Mostrar aplicación real y voz, repositorio, commit y cinco pruebas V1–V5 en máximo tres minutos. Un único video en Padlet, antes de las 22:00 del día indicado por la docente; el Documento 3 no especifica fecha calendario.
 
 Alcance construido: núcleo del Día 3. Pendientes de los siguientes días: INV-7 con extractor, Gemini, MCP, n8n, auditor, mapa, plan generado, seguimiento completo y PDF con instantánea. «PDF» en P1 conserva una decisión del D0 y no afirma que exista ya un exportador. No hubo contactos ni búsquedas masivas.
 

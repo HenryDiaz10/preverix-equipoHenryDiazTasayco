@@ -29,4 +29,10 @@ Tecnología: PHP, HTML, CSS y JavaScript propios, sin frameworks, dependencias n
 | PHP | Sintaxis válida de index.php. |
 | HTTP | Las 15 comprobaciones existentes pasan, incluidos rechazos de fuente ausente, CSRF y país obligatorio. |
 
-El guion del video sigue siendo aplicable: se conservan las rutas, acciones y pruebas V1–V5. Al iniciar la grabación se debe mostrar el último commit disponible en GitHub.
+Se conservan las rutas, acciones y pruebas V1–V5 del núcleo del Día 3.
+
+## Identidad visual del cliente
+
+Se incorpora `app/public/assets/images/las-bambas.png`, preparado a partir de la imagen proporcionada por el usuario, con recorte de márgenes y canal alfa transparente. Se usa en el encabezado del caso, la tarjeta de organización de P1 y el detalle de la organización de P3. Conserva texto alternativo y proporción natural; se adapta a móvil sin fondos artificiales.
+
+El logo identifica a la organización objeto del caso. La razón social, alias, campos del formulario, valores de afirmaciones y citas se conservan como texto y mantienen su respaldo; la imagen no sustituye evidencia ni se presenta como prueba de una relación comercial.

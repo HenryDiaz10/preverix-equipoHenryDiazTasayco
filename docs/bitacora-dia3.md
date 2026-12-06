@@ -185,4 +185,4 @@ Revisión real del 2026-12-06, contra la aplicación ejecutándose:
 - phpMyAdmin: ejecución real del INSERT V1; error 1048, sin fila inválida.
 - Distribución estrecha y escritorio 1440 × 900 revisadas; tablas desplazables en anchos pequeños.
 
-Reportes: [47 SQL/dominio](pruebas-dia3.md), [15 HTTP](pruebas-http-dia3.md). [Guion](guion-video-dia3.md).
+Reportes: [47 SQL/dominio](pruebas-dia3.md), [15 HTTP](pruebas-http-dia3.md).
