@@ -1,4 +1,93 @@
-# PREVERIX · Día 2 · Especificación del PMV
+# PREVERIX · Día 3 · Base de evidencias y aplicación núcleo
+
+Aplicación real en **PHP y MySQL/MariaDB**, HTML/CSS/JavaScript propios, sin frameworks. Equipo individual: **Henry Díaz Tasayco**. El proyecto organiza una ruta comercial FRP/PRFV a Las Bambas mediante expediente, fuentes, afirmaciones versionadas y directorio; no garantiza venta ni cobertura exhaustiva.
+
+## Instalación reproducible
+
+Requisitos comprobados: XAMPP en Windows, PHP 8.2 con `pdo_mysql`, `mbstring` y sesiones; MariaDB 10.4.32 (distribución MySQL de XAMPP), InnoDB y CHECK activos. SQL previsto para MySQL 8.0.16+ o MariaDB 10.4+; ejecución verificada en MariaDB. PHP `curl` solo es necesario para la prueba HTTP.
+
+1. Clonar y entrar en la raíz:
+
+   ```powershell
+   git clone https://github.com/HenryDiaz10/preverix-equipoHenryDiazTasayco.git
+   cd preverix-equipoHenryDiazTasayco
+   ```
+
+2. Iniciar **MySQL** en XAMPP. Copiar la configuración:
+
+   ```powershell
+   Copy-Item app/config.example.php app/config.local.php
+   ```
+
+   Completar host, puerto, nombre de base, usuario y contraseña locales en `app/config.local.php`. Este archivo está ignorado por Git y fuera de la raíz pública; no subirlo. El ejemplo solo contiene marcadores ficticios.
+
+3. En phpMyAdmin crear una base **vacía** llamada `preverix_dia3`, cotejamiento `utf8mb4_unicode_ci`. Seleccionarla e importar **primero `database/schema.sql` y después `database/seed.sql`**. No importar la auditoría ni la prueba negativa durante la instalación.
+
+   Alternativa equivalente, desde la raíz, con permisos de creación de base:
+
+   ```powershell
+   & 'C:/xampp/php/php.exe' scripts/install.php
+   ```
+
+   El instalador crea la base de la configuración e importa ambos SQL en orden. Rechaza bases con tablas; no borra ni sobrescribe datos. Para otra instalación elegir un nombre nuevo que comience por `preverix_`.
+
+4. Iniciar el servidor con la raíz pública correcta:
+
+   ```powershell
+   & 'C:/xampp/php/php.exe' -S 127.0.0.1:8083 -t app/public
+   ```
+
+5. Abrir **[http://127.0.0.1:8083/](http://127.0.0.1:8083/)**. Mantener esa terminal abierta. No servir la raíz completa del repositorio.
+
+Para phpMyAdmin, usar Apache de XAMPP y `http://localhost/phpmyadmin`, o iniciar otra terminal:
+
+```powershell
+& 'C:/xampp/php/php.exe' -S 127.0.0.1:8084 -t C:/xampp/phpMyAdmin
+```
+
+En este segundo caso abrir **[http://127.0.0.1:8084/](http://127.0.0.1:8084/)**.
+
+Después de instalar, el acceso rápido opcional es `./scripts/iniciar-preverix.ps1 -AbrirNavegador`. No importa ni reinicia datos. Los puertos 8083/8084 deben estar libres o pertenecer a estos servidores; si pertenecen a otro programa, elegir otro puerto y ajustar los enlaces. Servidores limitados a la máquina local.
+
+## Revisión de las cuatro pantallas
+
+| Pantalla | Ruta | Qué comprobar |
+|---|---|---|
+| P1 · Ficha | `?page=expediente` | «Nueva ficha», creación, edición y campos cliente/país/oferta/objetivo; seis hitos y matriz D0. |
+| P2 · Directorio | `?page=directorio` | Cuatro filtros, cargos sin titular, personas sin cargo, DEMO e inferencias diferenciadas. |
+| P3 · Detalle | `?page=detalle&tipo=cargo&id=1` | Original inglés y traducción separados, fuente enlazada, fechas e historial por atributo. |
+| P4 · Registrar/corregir | `?page=afirmacion` | Fuente obligatoria, motivo y corrección por nueva versión con transacción y control de edición obsoleta. |
+
+Todas las fichas pertenecen al mismo cliente; cada nueva ficha recibe nueve celdas y seis acciones pendientes. La importación inicial contiene una ficha; los ejercicios posteriores pueden agregar registros.
+
+## Datos e invariantes
+
+Semilla limpia: **1 organización, 6 fuentes (3 oficiales y 3 DEMO), 10 cargos, 8 personas, 8 vínculos, 25 afirmaciones distintas en 26 filas versionadas, 9 celdas, 1 expediente y 6 acciones pendientes**. Cuatro cargos sin titular; dos vínculos sin cargo; dos títulos ingleses con traducción; siete estados y tres vigencias.
+
+Solo la organización y sus fuentes oficiales son reales. **Todos los cargos y las personas son simulados.** Los estados «Confirmado», «Declarado», «Corroborado» o «Validado» en registros DEMO describen un escenario ficticio; no afirman una validación real. Ningún dato inventado apunta a fuente oficial. P3/P4 permiten consultar los documentos DEMO locales.
+
+Los alias español e inglés conservan la misma marca publicada. Las fuentes oficiales comparten origen Las Bambas: no se cuentan como independientes. [Registro de fuentes](docs/fuentes-oficiales-dia3.md).
+
+El esquema impone INV-1/2/3/4/5/6/8 con NOT NULL, FK, CHECK, índices y triggers; [enmiendas del diseño](docs/enmiendas-dia3.md). PHP usa PDO y consultas preparadas, validación, escape HTML, CSRF, FOR UPDATE y transacciones. Identificadores SQL dinámicos proceden exclusivamente de listas cerradas. No hay columnas de correo/teléfono ni personas reales.
+
+## Verificación y video
+
+```powershell
+& 'C:/xampp/php/php.exe' tests/verificar.php
+& 'C:/xampp/php/php.exe' tests/http.php
+```
+
+El primer comando crea una base temporal nueva, importa ambos SQL, ejecuta **44 comprobaciones** y elimina exclusivamente esa base temporal; requiere permisos de creación/eliminación de bases de prueba. No modifica la demostración. El segundo verifica **15 respuestas HTTP** en el puerto 8083 con el servidor iniciado; sus POST son intentos rechazados.
+
+Resultados reales: [SQL y dominio](docs/pruebas-dia3.md), [HTTP](docs/pruebas-http-dia3.md), [bitácora con revisión visual](docs/bitacora-dia3.md). Auditoría manual en `database/auditoria-semilla.sql`. V1 en `database/prueba-v1-sin-fuente.sql`: debe devolver error 1048.
+
+[Guion completo del video: preparación, valores, enlaces y tiempos](docs/guion-video-dia3.md). Mostrar aplicación real y voz, repositorio, commit y cinco pruebas V1–V5 en máximo tres minutos. Un único video en Padlet, antes de las 22:00 del día indicado por la docente; el Documento 3 no especifica fecha calendario.
+
+Alcance construido: núcleo del Día 3. Pendientes de los siguientes días: INV-7 con extractor, Gemini, MCP, n8n, auditor, mapa, plan generado, seguimiento completo y PDF con instantánea. «PDF» en P1 conserva una decisión del D0 y no afirma que exista ya un exportador. No hubo contactos ni búsquedas masivas.
+
+## Registro histórico de la especificación del Día 2
+
+El apartado siguiente describe lo entregado en el Día 2; su indicación de «no aplicación» se refiere a aquella entrega. La implementación actual se documenta arriba.
 
 **Equipo:** Henry Díaz Tasayco, modalidad individual.
 
