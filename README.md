@@ -38,13 +38,3 @@
 Leer el D0 y producto; contrastar requisitos con la tabla A de validación; seguir los ocho invariantes de la tabla B hacia criterios y controles D-01 a D-07 del diseño. Revisar los cuatro bloques de diseño y los ADR antes de comenzar tareas. GitHub representa los diagramas Mermaid directamente en el archivo Markdown.
 
 El Día 2 entrega especificación, no una aplicación en funcionamiento. Todos los datos de los ejemplos JSON son sintéticos y están etiquetados DEMO; no son hallazgos sobre cargos, personas o canales de Las Bambas. No se han realizado búsquedas masivas ni contactos. El D0 recibido se conserva; no se afirman observaciones docentes no proporcionadas. El uso real de herramientas se declara en validación.
-
-## Continuidad al Día 3
-
-Seguir [tasks.md](.kiro/specs/preverix-pmv/tasks.md) en orden de dependencias. Empezar por esquema, fuentes y versiones antes de conectar IA. Las pruebas indicadas son futuras; los controles documentales de hoy no acreditan comportamiento implementado. No agregar funciones excluidas ni cambiar el stack.
-
-## Publicación
-
-Repositorio público; Padlet recibe solamente su enlace. Título individual sugerido: **D2 · Henry Díaz Tasayco · Especificación PREVERIX**. Descripción: **Henry Díaz Tasayco, responsable de steering, requisitos, diseño, tareas, ADR y validación.** Si el docente asigna un número de equipo, sustituir el identificador individual por ese número.
-
-La guía del Día 2 fija las 10:00 p. m. y califica el último commit anterior al cierre. Comprobar acceso público en incógnito y publicar antes del plazo. No incluir claves de API ni `.env` en archivos o historial. Los commits registran etapas reales y fechas reales.
