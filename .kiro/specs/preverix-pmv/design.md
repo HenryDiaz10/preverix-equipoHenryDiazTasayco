@@ -1,5 +1,7 @@
 # Diseño de PREVERIX PMV
 
+> Enmienda D3-01, 2026-12-06. Para la entrega del Día 3 rige el perfil de implementación de `docs/enmiendas-dia3.md`, derivado del Documento 3. Las secciones originales conservan el diseño del PMV completo para días posteriores. El perfil del Día 3 reemplaza explícitamente los catálogos de estados por CHECK, delimita nueve tablas, incorpora país y códigos DEMO y establece sus cuatro pantallas. No se declara implementado el PMV completo.
+
 Autor responsable: Henry Díaz Tasayco. Insumos: [D0](../../../docs/D0.pdf), [requisitos](requirements.md) y [reglas](../../steering/reglas-preverix.md). Este diseño especifica implementación futura. Los identificadores `D-01` a `D-16` son controles estables citados en la validación y las tareas.
 
 ## 1. Arquitectura

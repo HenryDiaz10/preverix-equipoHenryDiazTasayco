@@ -15,3 +15,6 @@ exports/
 Thumbs.db
 .vscode/
 .idea/
+app/config.local.php
+app/config.php
+tests/resultados-locales/
