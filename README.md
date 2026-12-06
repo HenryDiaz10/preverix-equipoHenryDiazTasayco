@@ -51,6 +51,8 @@ Después de instalar, el acceso rápido opcional es `./scripts/iniciar-preverix.
 
 ## Revisión de las cuatro pantallas
 
+La interfaz utiliza tipografía local, iconos SVG, estados con texto y color, navegación adaptable y animaciones que respetan la preferencia de movimiento reducido. [Criterios visuales y comprobaciones del frontend](docs/frontend-dia3.md).
+
 | Pantalla | Ruta | Qué comprobar |
 |---|---|---|
 | P1 · Ficha | `?page=expediente` | «Nueva ficha», creación, edición y campos cliente/país/oferta/objetivo; seis hitos y matriz D0. |

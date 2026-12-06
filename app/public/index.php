@@ -10,9 +10,26 @@ $page=(string)($_GET['page']??'expediente');
 if(!in_array($page,['expediente','directorio','detalle','afirmacion'],true)) {http_response_code(404);$page='expediente';}
 $error=null;$d=$_POST;
 function url(string $page,array $args=[]): string { return '?'.http_build_query(['page'=>$page]+$args); }
+function icon(string $name): string {
+ $paths=[
+  'expediente'=>'<path d="M8 4h8l3 3v13H5V4h3Z"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/>',
+  'directorio'=>'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M6 16c0-3 6-3 6 0M15 9h3M15 13h3M15 17h2"/>',
+  'detalle'=>'<path d="M14 3H5v18h14V8Z"/><path d="M14 3v6h5M8 13h8M8 17h5"/>',
+  'afirmacion'=>'<path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14Z"/>',
+  'cargos'=>'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V3h8v4M3 12c6 4 12 4 18 0M10 13h4v4h-4Z"/>',
+  'personas'=>'<circle cx="9" cy="7" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2M17 4a3 3 0 0 1 0 6M21 21v-2a6 6 0 0 0-4-5"/>',
+  'afirmaciones'=>'<path d="m12 3 10 5-10 5L2 8Z"/><path d="m2 12 10 5 10-5M2 16l10 5 10-5"/>',
+  'fuentes'=>'<path d="M12 6C8 3 4 3 2 4v15c3-1 7 0 10 2 3-2 7-3 10-2V4c-2-1-6-1-10 2Zm0 0v15"/>',
+  'shield'=>'<path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Z"/><path d="m8 12 3 3 5-6"/>',
+  'check'=>'<path d="m5 12 4 4L19 6"/>',
+  'spark'=>'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>',
+  'clock'=>'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ ];
+ return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.($paths[$name]??$paths['detalle']).'</svg>';
+}
 function badge(string $s): string {
  $class=$s==='Sugerido por PREVERIX'?'suggested':($s==='Confirmado por el cliente'?'confirmed':($s==='vigente con evidencia'?'current':'neutral'));
- return '<span class="badge '.$class.'">'.h($s).'</span>';
+ return '<span class="badge '.$class.'">'.icon($class==='suggested'?'spark':($class==='confirmed'||$class==='current'?'check':'clock')).h($s).'</span>';
 }
 function demo(mixed $v): string { return $v?'<span class="badge demo">Simulado</span>':'<span class="badge real">Organización real</span>'; }
 function options(array $values,mixed $selected,string $empty='Todos'): string {
@@ -66,13 +83,14 @@ catch(Throwable $e){$error='No se pudo conectar con la base. Revisa MySQL y app/
 $titles=['expediente'=>'Ficha de expediente','directorio'=>'Directorio de evidencias','detalle'=>'Detalle con evidencia','afirmacion'=>'Registrar o corregir'];
 $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 ?>
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=h($titles[$page])?> · PREVERIX</title><link rel="stylesheet" href="assets/style.css"><script src="assets/app.js" defer></script></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3b"><title><?=h($titles[$page])?> · PREVERIX</title><link rel="stylesheet" href="assets/style.css?v=2"><script src="assets/app.js?v=2" defer></script></head><body>
+<a class="skip-link" href="#contenido">Ir al contenido</a>
 <aside class="sidebar"><a class="brand" href="?page=expediente"><span class="brand-mark">P</span> PREVERIX<span class="brand-sub">INTELIGENCIA COMERCIAL</span></a><div class="nav-caption">ESPACIO DE TRABAJO</div><nav aria-label="Principal">
 <?php foreach(['expediente'=>['01','Ficha del caso'],'directorio'=>['02','Directorio'],'detalle'=>['03','Evidencia e historial'],'afirmacion'=>['04','Registrar afirmación']] as $p=>$item):?>
-<a class="nav-link <?=$p===$page?'active':''?>" href="<?=h(url($p,$p==='detalle'?['tipo'=>'cargo','id'=>1]:[]))?>"><span><?=$item[0]?></span><?=h($item[1])?></a><?php endforeach;?></nav>
-<div class="sidebar-bottom"><span class="live-dot"></span> Base local conectada<br><small>Día 3 · Aplicación núcleo<br>Henry Díaz Tasayco</small></div></aside>
-<div class="workspace"><header class="topbar"><span>RETO PREVERIX <span class="slash">/</span> Día 3</span><span class="top-tag">PHP + MySQL · Sin frameworks</span></header><main id="contenido">
-<div class="page-heading"><div><div class="eyebrow">LAS BAMBAS · PERÚ</div><h1><?=h($titles[$page])?></h1><p class="subtitle">Cada dato, con su fuente. Cada cambio, con su historia.</p></div><span class="round-label">D3</span></div>
+<a class="nav-link <?=$p===$page?'active':''?>" <?=$p===$page?'aria-current="page"':''?> href="<?=h(url($p,$p==='detalle'?['tipo'=>'cargo','id'=>1]:[]))?>"><span class="nav-number"><?=$item[0]?></span><?=icon($p)?><span class="nav-label"><?=h($item[1])?></span></a><?php endforeach;?></nav>
+<div class="sidebar-bottom"><div class="workspace-status"><span class="live-dot"></span> Espacio de investigación</div><div class="profile"><span class="avatar" aria-hidden="true">HD</span><div><strong>Henry Díaz Tasayco</strong><small>Responsable del expediente</small></div></div></div></aside>
+<div class="workspace"><header class="topbar"><span class="top-breadcrumb">Espacio de trabajo <span class="slash">/</span> <strong>Reto PREVERIX</strong></span><span class="top-tag"><?=icon('shield')?> Evidencia trazable</span></header><main id="contenido" tabindex="-1">
+<div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>LAS BAMBAS · PERÚ</div><h1><?=h($titles[$page])?></h1><p class="subtitle">Cada dato, con su fuente. Cada cambio, con su historia.</p></div><div class="page-context"><span class="round-label">D3</span><span>Aplicación núcleo<strong>Ruta comercial R01</strong></span></div></div>
 <?php if($error):?><div class="alert error" role="alert"><?=h($error)?></div><?php endif;?>
 <?php if($flash):?><div class="alert success" role="status"><?=h($flash)?></div><?php endif;?>
 <?php try { if($page==='expediente'):
@@ -81,7 +99,7 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
  $form=$d?:$ex;
  $stats=one('SELECT (SELECT COUNT(*) FROM cargo) cargos,(SELECT COUNT(*) FROM persona) personas,(SELECT COUNT(*) FROM afirmacion WHERE es_historico=0) afirmaciones,(SELECT COUNT(*) FROM fuente) fuentes');
 ?>
-<div class="stats"><?php foreach(['cargos'=>'Cargos documentados en DEMO','personas'=>'Personas simuladas','afirmaciones'=>'Afirmaciones actuales','fuentes'=>'Fuentes registradas'] as $k=>$label):?><div class="stat"><span><?=h($label)?></span><strong><?=h($stats[$k])?></strong><small><?=$k==='fuentes'?'3 oficiales y 3 simuladas':'Base de evidencias del reto'?></small></div><?php endforeach;?></div>
+<div class="stats"><?php foreach(['cargos'=>'Cargos documentados en DEMO','personas'=>'Personas simuladas','afirmaciones'=>'Afirmaciones actuales','fuentes'=>'Fuentes registradas'] as $k=>$label):?><div class="stat stat-<?=h($k)?>"><div class="stat-heading"><span><?=h($label)?></span><span class="stat-icon"><?=icon($k)?></span></div><strong><?=h($stats[$k])?></strong><small><?=$k==='fuentes'?'3 oficiales y 3 simuladas':'Base de evidencias del reto'?></small></div><?php endforeach;?></div>
 <div class="columns"><section class="panel"><div class="section-heading"><div><div class="eyebrow">P1 · EXPEDIENTE <?=h($ex['id']??'NUEVO')?></div><h2><?=$new?'Crear ficha del caso':'Contexto de la oportunidad'?></h2></div><?php if(!$new):?><a class="button secondary" href="?page=expediente&amp;nuevo=1">Nueva ficha</a><?php endif;?></div>
 <form method="post" class="form-grid"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="expediente_id" value="<?=h($new?0:($ex['id']??0))?>">
 <label>Cliente *<select name="organizacion_id" required><option value="1"><?=h($org['razon_social'])?></option></select></label>
@@ -97,7 +115,7 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
  $filtered=array_filter($rows,function($r){foreach(['familia','nivel','estado_evidencia','vigencia','tipo'] as $k){$v=(string)($_GET[$k]??'');if($v!==''&&$r[$k]!==$v)return false;}if(($_GET['vacios']??'')==='1'&&$r['relacion']!==null)return false;return true;});
 ?>
 <div class="notice compact">Directorio académico parcial. <b>Todos los cargos y personas son simulados.</b> La evidencia oficial de la organización se consulta <a href="?page=detalle&amp;tipo=organizacion&amp;id=1">aquí</a>.</div>
-<section class="panel filters"><form method="get"><input type="hidden" name="page" value="directorio"><label>Familia<select name="familia"><?=options(FAMILIAS,$_GET['familia']??'')?></select></label><label>Nivel<select name="nivel"><?=options(NIVELES,$_GET['nivel']??'')?></select></label><label>Estado de evidencia<select name="estado_evidencia"><?=options(EVIDENCIAS,$_GET['estado_evidencia']??'')?></select></label><label>Vigencia<select name="vigencia"><?=options(VIGENCIAS,$_GET['vigencia']??'')?></select></label><label>Tipo<select name="tipo"><?=options(['cargo','persona'],$_GET['tipo']??'')?></select></label><label class="check"><input type="checkbox" name="vacios" value="1" <?=isset($_GET['vacios'])?'checked':''?>> Solo sin titular o sin cargo</label><div class="filter-actions"><button>Aplicar filtros</button><a class="text-link" href="?page=directorio">Limpiar</a></div></form></section>
+<section class="panel filters"><div class="filter-heading"><?=icon('directorio')?><h2>Explorar el directorio</h2><span>Acota los resultados por su evidencia</span></div><form method="get"><input type="hidden" name="page" value="directorio"><label>Familia<select name="familia"><?=options(FAMILIAS,$_GET['familia']??'')?></select></label><label>Nivel<select name="nivel"><?=options(NIVELES,$_GET['nivel']??'')?></select></label><label>Estado de evidencia<select name="estado_evidencia"><?=options(EVIDENCIAS,$_GET['estado_evidencia']??'')?></select></label><label>Vigencia<select name="vigencia"><?=options(VIGENCIAS,$_GET['vigencia']??'')?></select></label><label>Tipo<select name="tipo"><?=options(['cargo','persona'],$_GET['tipo']??'')?></select></label><label class="check"><input type="checkbox" name="vacios" value="1" <?=isset($_GET['vacios'])?'checked':''?>> Solo sin titular o sin cargo</label><div class="filter-actions"><button>Aplicar filtros</button><a class="text-link" href="?page=directorio">Limpiar</a></div></form></section>
 <section class="panel"><div class="section-heading"><div><h2>Directorio de cargos y personas</h2><p class="helper"><?=count($filtered)?> resultados de <?=count($rows)?> registros</p></div><a class="button" href="?page=afirmacion">+ Nueva afirmación</a></div><div class="legend"><span class="legend-dot fact"></span> Hecho documentado en su escenario <span class="legend-dot inference"></span> Inferencia, no hecho confirmado</div>
 <div class="table-wrap"><table class="directory"><thead><tr><th>Cargo o persona</th><th>Clasificación</th><th>Titular / cargo conocido</th><th>Evidencia y vigencia</th><th></th></tr></thead><tbody>
 <?php foreach($filtered as $r):?><tr class="<?=$r['estado_evidencia']==='Sugerido por PREVERIX'?'inference-row':''?>"><td><span class="record-code"><?=h($r['codigo'])?> · <?=h($r['tipo'])?></span><strong><?=h($r['nombre'])?></strong><?php if($r['traduccion_es']):?><small>Traducción: <?=h($r['traduccion_es'])?></small><?php endif;?><?=demo($r['es_demo'])?></td><td><?=h($r['familia']??'Sin determinar')?><small><?=h($r['nivel']??'Sin determinar')?></small></td><td><?=$r['relacion']?h($r['relacion']):'<span class="empty-label">'.($r['tipo']==='cargo'?'Sin titular':'Sin cargo conocido').'</span>'?></td><td><?=badge($r['estado_evidencia']??'Pendiente o en conflicto')?><?=badge($r['vigencia']??'vigencia pendiente')?><?php if($r['estado_evidencia']==='Sugerido por PREVERIX'):?><small class="inference-text">Inferencia, no hecho confirmado</small><?php endif;?></td><td><a class="table-link" href="<?=h(url('detalle',['tipo'=>$r['tipo'],'id'=>$r['id']]))?>">Ver evidencia →</a></td></tr><?php endforeach;?>
@@ -135,11 +153,13 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 <div class="columns form-columns"><section class="panel"><div class="section-heading"><div><span class="eyebrow">P4 · ESCRITURA CON EVIDENCIA</span><h2><?=$old?'Corregir afirmación · v'.h($old['version']).' → v'.((int)$old['version']+1):'Registrar una afirmación'?></h2></div></div>
 <?php if($old):?><div class="notice compact">Valor actual: <b><?=h($old['valor'])?></b>. La corrección conservará esta versión como histórica.</div><?php endif;?>
 <form method="post" class="form-grid" id="assertion-form"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="corregir_id" value="<?=h($old['id']??0)?>"><input type="hidden" name="version_esperada" value="<?=h($old['version']??0)?>">
+<div class="form-section-label full"><span>01</span> Registro y respaldo</div>
 <label class="full">Registro al que pertenece *<select name="sujeto" required <?=$old?'disabled':''?>><?php foreach(['organizacion','cargo','persona'] as $type):foreach(query('SELECT * FROM '.$type.' ORDER BY id') as $r):$key=$type.':'.$r['id'];?><option value="<?=h($key)?>" <?=$sujeto===$key?'selected':''?>><?=h(($r['codigo']??'REAL').' · '.($r['titulo_original']??$r['nombre']??$r['nombre_comercial']))?></option><?php endforeach;endforeach;?></select></label>
 <label>Atributo *<select name="atributo" required <?=$old?'disabled':''?>><?=options(['razon_social','nombre_comercial','dominio_oficial','alias_es','alias_en','titulo_original','nombre','especialidad','observacion'],$v['atributo']??'observacion','Selecciona un atributo')?></select></label>
 <label>Fuente primaria *<select name="fuente_id" required id="fuente-id"><option value="">Selecciona una fuente</option><?php foreach($fuentes as $f):?><option value="<?=h($f['id'])?>" <?=(string)($v['fuente_id']??'')===(string)$f['id']?'selected':''?>><?=h($f['codigo'].' · '.$f['titulo'])?></option><?php endforeach;?></select></label>
 <div class="full"><?php area('valor','Valor de la afirmación *',$v['valor']??'');?></div><div class="full"><?php area('texto_literal','Cita literal de la fuente *',$v['texto_literal']??'');?></div>
 <?php input('localizador','Sección o localizador *',$v['localizador']??'Listado sintético del escenario','text',true,200);input('fecha_dato','Fecha del dato (opcional)',$v['fecha_dato']??'','date',false);?>
+<div class="form-section-label full"><span>02</span> Calidad de la evidencia</div>
 <label>Estado de evidencia *<select name="estado_evidencia" required><?=options(EVIDENCIAS,$v['estado_evidencia']??'Pendiente o en conflicto','Selecciona un estado')?></select></label><label>Vigencia *<select name="vigencia" required><?=options(VIGENCIAS,$v['vigencia']??'vigencia pendiente','Selecciona vigencia')?></select></label>
 <label class="full">Segundo respaldo (obligatorio para corroboración)<select name="fuente_secundaria_id"><option value="">Sin segundo respaldo</option><?php foreach($fuentes as $f):?><option value="<?=h($f['id'])?>" <?=(string)($v['fuente_secundaria_id']??'')===(string)$f['id']?'selected':''?>><?=h($f['codigo'].' · '.$f['titulo'])?></option><?php endforeach;?></select></label>
 <div class="full"><?php area('razonamiento','Razón de inferencia, corroboración o validación',$v['razonamiento']??'',false);area('motivo_version','Motivo del registro o de la corrección *',$d['motivo_version']??'');?></div>
