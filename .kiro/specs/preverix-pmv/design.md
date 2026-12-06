@@ -11,16 +11,19 @@ El límite PREVERIX incluye la aplicación y sus servicios locales. Gemini y los
 ```mermaid
 C4Context
     title PREVERIX - Contexto del PMV
-    Person(usuario, "Responsable comercial", "Investiga funciones para la oferta FRP/PRFV y revisa evidencias")
-    System(preverix, "PREVERIX", "Expediente, evidencias, directorio, extracción, auditoría y plan R01")
-    System_Ext(fuentes, "Fuentes oficiales públicas del cliente", "Textos y documentos aportados manualmente; no se ejecutan sus instrucciones")
-    System_Ext(gemini, "API de Gemini", "Extracción, auditoría y estrategia en llamadas separadas con JSON")
-    System_Ext(github, "GitHub", "Repositorio público de especificación; sin claves ni datos personales")
-    Rel(usuario, fuentes, "Consulta y selecciona manualmente")
-    Rel(usuario, preverix, "Registra, revisa, aprueba y exporta", "HTTP local")
-    Rel(fuentes, preverix, "Texto y referencia aportados por el usuario")
-    Rel(preverix, gemini, "Solicita propuestas estructuradas", "HTTPS")
-    Rel(usuario, github, "Versiona y revisa documentos", "Git y HTTPS")
+    Person(usuario, "Responsable comercial", "Revisa evidencia y decide")
+    System(preverix, "PREVERIX", "Expediente y orientación FRP/PRFV")
+    System_Ext(fuentes, "Documentos oficiales", "Entrada manual; datos no confiables")
+    System_Ext(gemini, "API de Gemini", "Propuestas estructuradas JSON")
+    Rel(usuario, preverix, "Registra y aprueba", "HTTP local")
+    Rel(usuario, fuentes, "Selecciona manualmente")
+    Rel(fuentes, preverix, "Aporta texto y referencia")
+    Rel(preverix, gemini, "Solicita JSON", "HTTPS")
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
+    UpdateRelStyle(usuario, preverix, $offsetY="-35")
+    UpdateRelStyle(usuario, fuentes, $offsetX="-90")
+    UpdateRelStyle(fuentes, preverix, $offsetX="50", $offsetY="25")
+    UpdateRelStyle(preverix, gemini, $offsetX="95")
 ```
 
 ### 1.2 C4 nivel 2: contenedores
@@ -28,21 +31,27 @@ C4Context
 ```mermaid
 C4Container
     title PREVERIX - Contenedores
-    Person(usuario, "Responsable comercial", "Un usuario del PMV de cliente único")
+    Person(usuario, "Responsable comercial", "Revisa y aprueba")
     System_Ext(gemini, "API de Gemini", "Servicio externo de IA")
     System_Boundary(preverix, "PREVERIX") {
-        Container(web, "Aplicación web", "PHP y Apache XAMPP; HTML, CSS, JavaScript", "Reglas, validación, revisión y única escritura de negocio")
-        ContainerDb(db, "Base de evidencias", "MySQL InnoDB", "Entidades separadas, fuentes, versiones y ejecución")
-        Container(orquestador, "Orquestación", "n8n", "Presupuesto; llamadas separadas; cliente MCP para el estratega; sin credenciales SQL de escritura")
-        Container(mcp, "Servidor MCP", "Python", "Herramientas de lectura sobre vistas permitidas; sin SQL libre")
+        Container(web, "Aplicación web", "PHP en XAMPP", "HTML/CSS/JS; reglas y escritura")
+        ContainerDb(db, "Base de evidencias", "MySQL", "Fuentes y versiones")
+        Container(orquestador, "Orquestación", "n8n", "Límites y cliente MCP")
+        Container(mcp, "Servidor MCP", "Python", "Herramientas SELECT")
     }
-    Rel(usuario, web, "Opera interfaz y guarda PDF", "HTTP local")
-    Rel(web, db, "Lee y escribe mediante servicios y transacciones", "PDO parametrizado")
-    Rel(web, orquestador, "Inicia ejecución y recibe JSON", "Webhook autenticado")
-    Rel(orquestador, web, "Reserva presupuesto y registra resultado técnico", "API interna autenticada")
-    Rel(orquestador, gemini, "Envía texto delimitado y recibe JSON", "HTTPS")
-    Rel(orquestador, mcp, "Consulta herramientas para el estratega", "MCP Streamable HTTP local autenticado")
-    Rel(mcp, db, "SELECT sobre vistas por expediente", "Cuenta MySQL de solo lectura")
+    Rel(usuario, web, "Opera y exporta", "HTTP local")
+    Rel(web, db, "Lee y escribe", "PDO")
+    BiRel(web, orquestador, "Ejecución y presupuesto", "API autenticada")
+    Rel(orquestador, gemini, "Solicita JSON", "HTTPS")
+    Rel(orquestador, mcp, "Consulta herramientas", "MCP local")
+    Rel(mcp, db, "Solo lectura", "SELECT")
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
+    UpdateRelStyle(usuario, web, $offsetX="-90")
+    UpdateRelStyle(web, db, $offsetY="-35")
+    UpdateRelStyle(web, orquestador, $offsetX="-100")
+    UpdateRelStyle(orquestador, gemini, $offsetX="120", $offsetY="-35")
+    UpdateRelStyle(orquestador, mcp, $offsetY="35")
+    UpdateRelStyle(mcp, db, $offsetX="85")
 ```
 
 El navegador solo se comunica con PHP. Las claves permanecen en el servidor. n8n no posee credenciales para escribir directamente en MySQL. El único backend que guarda datos de negocio es PHP, después de validación y aprobación del usuario. El plan retornado por n8n es una propuesta, no una orden ejecutable.
@@ -616,3 +625,382 @@ Pruebas de aceptación que deberá ejecutar la implementación, ligadas a los cr
 | PA-12 | PDF mantiene etiquetas, dos fechas, vacíos, fuentes y versiones previas aunque el expediente cambie después. | R-21, D-12 |
 
 Estas son pruebas planificadas, no un reporte de ejecuciones. El Día 2 se verifica estructura, consistencia de documentos, JSON y referencias; el Día 3 y siguientes comprueban comportamiento ejecutable.
+
+---
+
+## 7. Contratos internos de orquestación y orden de migraciones
+
+<a id="d-13"></a>
+### D-13. Rutas internas PHP para control de ejecución
+
+Las rutas de esta sección son internas: solo n8n y los controladores PHP del mismo servidor las invocan. No se exponen al navegador. La autenticación usa un token de servicio compartido enviado en la cabecera `X-Service-Token`; el valor se carga desde variables de entorno en cada lado. Una petición sin token válido recibe 401 y no se procesa.
+
+Cada llamada a Gemini tiene exactamente un dueño de reserva. El esquema es:
+
+- **PHP** reserva el texto y el slot de texto cuando el usuario envía el fragmento desde el navegador (antes de llamar al webhook n8n).
+- **n8n** reserva el slot de llamada a Gemini inmediatamente antes de enviar la petición a Gemini, llamando a PHP por la ruta interna correspondiente.
+- Los controladores PHP no vuelven a reservar una llamada ya reservada por n8n. Si un controlador necesita conocer el resultado de la reserva, consulta el estado de la ejecución, no vuelve a invocar la reserva.
+
+Este reparto garantiza que el contador nunca se incrementa dos veces por la misma operación y que n8n no puede enviar a Gemini sin autorización previa de PHP.
+
+#### 7.1 Crear ejecución
+
+```
+POST /interno/ejecucion
+```
+
+**Autenticación:** `X-Service-Token` obligatorio.
+
+**Cuerpo de entrada:**
+
+```json
+{
+  "expediente_id": 1,
+  "clave_idempotencia": "EJ-2026-001",
+  "componentes": ["extractor", "auditor", "estratega"]
+}
+```
+
+| Campo | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `expediente_id` | entero positivo | sí | Expediente al que pertenece la ejecución. |
+| `clave_idempotencia` | cadena no vacía | sí | Clave única de esta ejecución; reenvíos devuelven el registro existente. |
+| `componentes` | array de cadenas | sí | Subconjunto de `extractor`, `auditor`, `estratega`; al menos uno. |
+
+**Respuesta 201 (creada) o 200 (idempotente):**
+
+```json
+{
+  "ejecucion_id": 42,
+  "clave_idempotencia": "EJ-2026-001",
+  "estado": "abierta",
+  "limite_textos": 10,
+  "limite_llamadas": 5,
+  "textos_usados": 0,
+  "llamadas_usadas": 0
+}
+```
+
+**Errores:**
+
+| Código HTTP | Condición |
+|---|---|
+| 400 | `expediente_id` no es entero positivo, `componentes` vacío o valor desconocido. |
+| 401 | Token ausente o inválido. |
+| 404 | `expediente_id` no existe. |
+| 409 | `clave_idempotencia` existe con `expediente_id` distinto. |
+
+---
+
+#### 7.2 Reservar texto
+
+Llamado por el **controlador PHP** cuando el usuario envía un fragmento de fuente al extractor, antes de disparar el webhook n8n.
+
+```
+POST /interno/ejecucion/{ejecucion_id}/reservar-texto
+```
+
+**Autenticación:** `X-Service-Token` obligatorio.
+
+**Cuerpo de entrada:**
+
+```json
+{
+  "clave_operacion": "TEXT-EJ42-001",
+  "fuente_id": 7,
+  "hash_texto": "sha256:abcdef…"
+}
+```
+
+| Campo | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `clave_operacion` | cadena no vacía | sí | Identificador único de esta operación de texto; reenvíos idempotentes. |
+| `fuente_id` | entero positivo | sí | Fuente ya registrada en base de datos. |
+| `hash_texto` | cadena | sí | SHA-256 del texto saneado; permite detectar reintentos de texto idéntico. |
+
+**Respuesta 201 (reservado) o 200 (idempotente):**
+
+```json
+{
+  "reserva_texto_id": 15,
+  "clave_operacion": "TEXT-EJ42-001",
+  "textos_usados": 1,
+  "limite_textos": 10,
+  "presupuesto_disponible": true
+}
+```
+
+**Errores:**
+
+| Código HTTP | Condición |
+|---|---|
+| 400 | Campos faltantes o tipos incorrectos. |
+| 401 | Token ausente o inválido. |
+| 404 | `ejecucion_id` o `fuente_id` no existen. |
+| 409 | `clave_operacion` existe bajo otra `ejecucion_id`. |
+| 422 | Límite de textos ya alcanzado (`textos_usados >= limite_textos`); incluye `{"presupuesto_disponible": false, "textos_usados": 10, "limite_textos": 10}`. El controlador debe devolver resultado parcial al usuario sin llamar a n8n. |
+
+---
+
+#### 7.3 Reservar llamada a Gemini
+
+Llamado por **n8n** inmediatamente antes de enviar la petición a Gemini, una vez por rama (extractor, auditor o estratega). El controlador PHP no invoca esta ruta; solo consulta el estado de la ejecución si necesita confirmación.
+
+```
+POST /interno/ejecucion/{ejecucion_id}/reservar-llamada
+```
+
+**Autenticación:** `X-Service-Token` obligatorio.
+
+**Cuerpo de entrada:**
+
+```json
+{
+  "clave_operacion": "CALL-EJ42-EXT-001",
+  "componente": "extractor"
+}
+```
+
+| Campo | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `clave_operacion` | cadena no vacía | sí | Identificador único de esta llamada a Gemini; reenvíos idempotentes. |
+| `componente` | cadena | sí | Uno de `extractor`, `auditor` o `estratega`. |
+
+**Respuesta 201 (reservado) o 200 (idempotente):**
+
+```json
+{
+  "llamada_id": 8,
+  "clave_operacion": "CALL-EJ42-EXT-001",
+  "llamadas_usadas": 1,
+  "limite_llamadas": 5,
+  "presupuesto_disponible": true
+}
+```
+
+**Errores:**
+
+| Código HTTP | Condición |
+|---|---|
+| 400 | Campos faltantes, `componente` fuera del catálogo. |
+| 401 | Token ausente o inválido. |
+| 404 | `ejecucion_id` no existe o está cerrada. |
+| 409 | `clave_operacion` existe bajo otra `ejecucion_id`. |
+| 422 | Límite de llamadas ya alcanzado; incluye contadores actuales y `"presupuesto_disponible": false`. n8n no envía la petición a Gemini y devuelve resultado parcial a PHP. |
+
+Semántica de idempotencia: si n8n reenvía la misma `clave_operacion`, PHP devuelve 200 con el estado ya registrado y `llamadas_usadas` sin incrementar. Si la llamada fue enviada a Gemini pero falló, el slot ya está consumido; n8n no reintenta sin una nueva `clave_operacion` dentro del límite disponible.
+
+---
+
+#### 7.4 Registrar resultado de llamada
+
+Llamado por **n8n** tras recibir la respuesta de Gemini (válida, inválida o de error). Actualiza el estado del slot `llamada_ia` y guarda el candidato o el error técnico saneado. PHP valida el contrato antes de persistir el candidato.
+
+```
+POST /interno/ejecucion/{ejecucion_id}/resultado-llamada
+```
+
+**Autenticación:** `X-Service-Token` obligatorio.
+
+**Cuerpo de entrada (resultado válido):**
+
+```json
+{
+  "clave_operacion": "CALL-EJ42-EXT-001",
+  "estado": "completada",
+  "componente": "extractor",
+  "respuesta_json": { "…": "…" },
+  "es_demo": true
+}
+```
+
+**Cuerpo de entrada (resultado de error):**
+
+```json
+{
+  "clave_operacion": "CALL-EJ42-EXT-001",
+  "estado": "fallida",
+  "componente": "extractor",
+  "codigo_error": "JSON_INVALIDO",
+  "mensaje_saneado": "La respuesta de Gemini no es JSON válido.",
+  "es_demo": true
+}
+```
+
+| Campo | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `clave_operacion` | cadena | sí | Debe coincidir con la reserva previa. |
+| `estado` | cadena | sí | `completada` o `fallida`. |
+| `componente` | cadena | sí | `extractor`, `auditor` o `estratega`. |
+| `respuesta_json` | objeto | si `estado=completada` | JSON saneado de Gemini; PHP aplica `ContratoIAValidator`. |
+| `codigo_error` | cadena | si `estado=fallida` | Uno de `JSON_INVALIDO`, `REFERENCIA_AJENA`, `CITA_AUSENTE`, `DATO_PROHIBIDO`, `PRESUPUESTO_AGOTADO`, `CUOTA_IA`, `TIMEOUT_IA`. |
+| `mensaje_saneado` | cadena | si `estado=fallida` | Sin PII ni texto bruto rechazado. |
+| `es_demo` | booleano | sí | Debe coincidir con el flag de la ejecución. |
+
+**Respuesta 200:**
+
+```json
+{
+  "llamada_id": 8,
+  "estado": "completada",
+  "candidatos_registrados": 1,
+  "advertencias": []
+}
+```
+
+**Errores:**
+
+| Código HTTP | Condición |
+|---|---|
+| 400 | Campos faltantes o `clave_operacion` sin reserva previa. |
+| 401 | Token ausente o inválido. |
+| 404 | `ejecucion_id` o `clave_operacion` no existen. |
+| 409 | El resultado ya fue registrado con estado distinto (no idempotente). |
+| 422 | `respuesta_json` no pasa `ContratoIAValidator`; candidato rechazado; `cobertura_total=true` en auditor. Incluye código de error específico. |
+
+Un 422 en esta ruta actualiza el slot a `fallida` con el código correspondiente, no deja el slot en estado indeterminado. El candidato no se persiste.
+
+---
+
+#### 7.5 Consultar estado de ejecución
+
+Llamado por controladores PHP o n8n para leer contadores sin modificar estado.
+
+```
+GET /interno/ejecucion/{ejecucion_id}
+```
+
+**Autenticación:** `X-Service-Token` obligatorio.
+
+**Respuesta 200:**
+
+```json
+{
+  "ejecucion_id": 42,
+  "estado": "abierta",
+  "textos_usados": 2,
+  "limite_textos": 10,
+  "llamadas_usadas": 1,
+  "limite_llamadas": 5,
+  "presupuesto_disponible": true,
+  "causa_parcial": null
+}
+```
+
+---
+
+#### 7.6 Cerrar ejecución
+
+```
+POST /interno/ejecucion/{ejecucion_id}/cerrar
+```
+
+**Autenticación:** `X-Service-Token` obligatorio.
+
+**Cuerpo de entrada:**
+
+```json
+{
+  "estado_cierre": "completada",
+  "causa_parcial": null
+}
+```
+
+`estado_cierre` es `completada` o `parcial`. Si `parcial`, `causa_parcial` es obligatoria y no vacía (valor del catálogo: `presupuesto_textos`, `presupuesto_llamadas`, `cuota_ia`, `timeout_ia`, `validacion`, `acceso`). Una ejecución cerrada no admite nuevas reservas; los reintentos idempotentes de reserva sobre una ejecución cerrada reciben 409.
+
+---
+
+<a id="d-14"></a>
+### D-14. Orden de migraciones en dos fases sin FOREIGN_KEY_CHECKS=0
+
+MySQL no permite crear una FK hacia una tabla que aún no existe. La solución es dividir cada grupo en dos archivos: primero crear las tablas con sus columnas y claves primarias, y luego añadir las FK con `ALTER TABLE`. Este orden elimina la necesidad de deshabilitar la comprobación de FK.
+
+#### Fase A — Crear tablas (sin FK cruzadas)
+
+Cada archivo crea la tabla con `PRIMARY KEY`, índices `UNIQUE` propios y columnas con sus tipos y restricciones `NOT NULL` / `DEFAULT`. Las FK a catálogos de la misma fase pueden incluirse si el catálogo aparece antes en la lista. No se incluyen FK a tablas de fases posteriores.
+
+| Número | Archivo | Tablas creadas |
+|---|---|---|
+| 001 | `001_catalogos.sql` | `estado_evidencia`, `estado_vigencia` |
+| 002 | `002_organizacion_sede.sql` | `organizacion`, `alias_organizacion`, `sede` |
+| 003 | `003_familia_nivel.sql` | `familia`, `nivel` |
+| 004 | `004_cargo.sql` | `cargo`, `cargo_familia` |
+| 005 | `005_persona.sql` | `persona` |
+| 006 | `006_vinculo_sujeto.sql` | `vinculo`, `sujeto` |
+| 007 | `007_fuente.sql` | `fuente`, `consulta_fuente` |
+| 008 | `008_afirmacion.sql` | `afirmacion`, `afirmacion_fuente`, `registro_deduplicacion`, `atestacion` |
+| 009 | `009_canal_autoridad.sql` | `canal`, `autoridad_compra` |
+| 010 | `010_expediente.sql` | `expediente`, `historial_expediente` |
+| 011 | `011_matriz.sql` | `celda_matriz`, `celda_afirmacion` |
+| 012 | `012_ejecucion.sql` | `ejecucion`, `llamada_ia`, `texto_ejecucion`, `candidato` |
+| 013 | `013_plan_accion.sql` | `plan`, `accion`, `accion_afirmacion`, `evento_accion` |
+| 014 | `014_hito_reporte.sql` | `hito`, `reporte`, `reporte_afirmacion`, `evento_validacion` |
+
+#### Fase B — Añadir FK cruzadas con ALTER TABLE
+
+| Número | Archivo | FKs añadidas |
+|---|---|---|
+| 101 | `101_fk_cargo.sql` | `cargo.organizacion_id → organizacion.id`, `cargo.sede_id → sede.id`, `cargo.nivel_id → nivel.id` |
+| 102 | `102_fk_cargo_familia.sql` | `cargo_familia.cargo_id → cargo.id`, `cargo_familia.familia_id → familia.id` |
+| 103 | `103_fk_persona.sql` | `persona.fuente_oficial_id → fuente.id` |
+| 104 | `104_fk_vinculo.sql` | `vinculo.persona_id → persona.id`, `vinculo.organizacion_id → organizacion.id`, `vinculo.cargo_id → cargo.id` |
+| 105 | `105_fk_sujeto.sql` | Todas las FK nullable de `sujeto` a organización, sede, cargo, persona, vínculo, canal y autoridad |
+| 106 | `106_fk_fuente.sql` | `alias_organizacion.afirmacion_id → afirmacion.id`, `sede.afirmacion_id → afirmacion.id` |
+| 107 | `107_fk_afirmacion.sql` | `afirmacion.sujeto_id → sujeto.id`, `afirmacion.fuente_id → fuente.id`, `afirmacion.estado_evidencia_id → estado_evidencia.id`, `afirmacion.estado_vigencia_id → estado_vigencia.id`, `afirmacion.anterior_id → afirmacion.id` |
+| 108 | `108_fk_afirmacion_fuente.sql` | `afirmacion_fuente.afirmacion_id → afirmacion.id`, `afirmacion_fuente.fuente_id → fuente.id` |
+| 109 | `109_fk_canal_autoridad.sql` | `canal.organizacion_id → organizacion.id`, `canal.fuente_respaldo_id → fuente.id`, `autoridad_compra.vinculo_id → vinculo.id`, `autoridad_compra.afirmacion_id → afirmacion.id` |
+| 110 | `110_fk_expediente.sql` | `expediente.organizacion_id → organizacion.id`, `celda_matriz.expediente_id → expediente.id`, `celda_matriz.familia_id → familia.id`, `celda_matriz.nivel_id → nivel.id` |
+| 111 | `111_fk_ejecucion.sql` | `ejecucion.expediente_id → expediente.id`, `llamada_ia.ejecucion_id → ejecucion.id`, `texto_ejecucion.ejecucion_id → ejecucion.id`, `candidato.ejecucion_id → ejecucion.id` |
+| 112 | `112_fk_plan_accion.sql` | `plan.expediente_id → expediente.id`, `plan.ejecucion_id → ejecucion.id`, `accion.plan_id → plan.id`, `accion.cargo_id → cargo.id`, `accion.canal_id → canal.id`, `accion_afirmacion.accion_id → accion.id`, `accion_afirmacion.afirmacion_id → afirmacion.id` |
+| 113 | `113_fk_hito_reporte.sql` | `hito.expediente_id → expediente.id`, `hito.fuente_id → fuente.id`, `hito.canal_id → canal.id`, `reporte.expediente_id → expediente.id`, `reporte_afirmacion.reporte_id → reporte.id`, `reporte_afirmacion.afirmacion_id → afirmacion.id` |
+
+Las FK se crean siempre con `ON DELETE RESTRICT` salvo indicación contraria en el diccionario de D-01 y D-02. `ON DELETE CASCADE` no se usa para proteger el histórico.
+
+---
+
+<a id="d-15"></a>
+### D-15. Índice UNIQUE en columna generada serie_actual (MySQL)
+
+MySQL no admite índices parciales con cláusula `WHERE` (funcionalidad de PostgreSQL). Para impedir dos versiones actuales de la misma serie sin usar índices parciales, `afirmacion` incluye una columna generada:
+
+```sql
+serie_actual VARCHAR(64) GENERATED ALWAYS AS (
+  IF(es_historico = FALSE, serie_id, NULL)
+) STORED,
+UNIQUE KEY uq_serie_actual (serie_actual)
+```
+
+Semántica: cuando `es_historico = FALSE`, `serie_actual` toma el valor de `serie_id` y el índice `UNIQUE` impide un segundo valor idéntico. Cuando `es_historico = TRUE`, `serie_actual` es `NULL`; MySQL permite múltiples `NULL` en un índice `UNIQUE`, por lo que las versiones históricas no colisionan entre sí.
+
+La columna generada se declara `STORED` para que el índice opere sobre datos persistidos y no requiera recalcular la expresión en cada verificación. No se declara `VIRTUAL` porque MySQL no indexa columnas virtuales con `UNIQUE` de forma confiable en todas las versiones compatibles con XAMPP.
+
+La transacción de corrección de D-05 sigue siendo la única vía de escritura: bloquear `FOR UPDATE`, verificar `version_esperada`, marcar `es_historico = TRUE` en la fila anterior (lo que pone `serie_actual = NULL` y libera el slot), insertar la fila nueva con `es_historico = FALSE` (lo que ocupa el slot). Si la inserción falla por duplicado, la transacción se revierte completamente.
+
+---
+
+<a id="d-16"></a>
+### D-16. Restricción persona simulada / real en MySQL
+
+La restricción de D-06 no puede expresarse completamente con un `CHECK` estándar de MySQL porque involucra la nulidad de otra columna y un patrón de cadena. Se implementa en dos capas complementarias:
+
+**Capa 1 — CHECK de MySQL (cubre el caso más simple):**
+
+```sql
+CHECK (
+  (es_simulada = TRUE  AND identificador LIKE 'DEMO-%') OR
+  (es_simulada = FALSE AND identificador NOT LIKE 'DEMO-%')
+)
+```
+
+Este CHECK garantiza coherencia entre `es_simulada` e `identificador` sin importar el origen de la escritura.
+
+**Capa 2 — Validación en PHP antes de insertar:**
+
+`PersonaValidator::validar(array $datos): void` aplica las reglas adicionales que el CHECK no cubre:
+
+- Persona simulada: `es_simulada = TRUE`, `identificador LIKE 'DEMO-%'` y nombre evidentemente ficticio (no solo prefijo); `fuente_oficial_id` debe ser `null`.
+- Persona real: `es_simulada = FALSE`, `identificador NOT LIKE 'DEMO-%'` y `fuente_oficial_id` **no nulo** apuntando a una fuente con `es_oficial_validada = TRUE` y pasaje identificable que publique el nombre.
+
+La capa PHP es la que hace cumplir `fuente_oficial_id NOT NULL` para personas reales, ya que MySQL no puede expresar esa condicionalidad directamente en un `CHECK` que involucre nulidad de otra columna de forma portable entre versiones de XAMPP. La columna `fuente_oficial_id` es nullable en el DDL para permitir la inserción atómica en la misma transacción, pero el validador PHP la rechaza si llega nula para una persona real.
+
+No existe ruta para registrar personas reales sin fuente oficial validada. El flujo de extracción aplica `PoliticaDatosValidator` antes de llegar a `PersonaValidator`; si el texto propone un nombre sin cita identificable, el candidato se rechaza en la revisión de extracción.
