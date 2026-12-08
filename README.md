@@ -1,4 +1,49 @@
-# PREVERIX · Día 3 · Base de evidencias y aplicación núcleo
+# PREVERIX · Día 4 · Motor de IA y evidencia verificable
+
+Equipo individual: **Henry Díaz Tasayco**. Continúa la base PHP/MySQL del Día 3 en este mismo repositorio. Incorpora extracción con Gemini, ocho reglas PHP, registro de descartes y servidor MCP Python de solo lectura.
+
+## Instalar o actualizar el Día 4
+
+Para una instalación nueva, completar primero la instalación del núcleo descrita más abajo. Para una base del Día 3 existente, conservar sus datos y ejecutar desde la raíz:
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+& 'C:/xampp/php/php.exe' scripts/migrar-dia4.php
+& 'C:/xampp/php/php.exe' scripts/registrar-fuentes-dia4.php
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r mcp/requirements.txt
+& 'C:/xampp/php/php.exe' scripts/configurar-mcp.php
+```
+
+**Copiar `.env.example` solo si `.env` no existe**; no sobrescribir una configuración local con claves o la contraseña MCP. Completar `GEMINI_API_KEY` en `.env`. El modelo es configurable; se verificó disponibilidad de `gemini-3.5-flash-lite` mediante la API. No publicar claves ni el archivo `.env`.
+
+Con MySQL iniciado, abrir la aplicación con raíz pública `app/public`:
+
+```powershell
+& 'C:/xampp/php/php.exe' -S 127.0.0.1:8083 -t app/public
+```
+
+Pantalla: [Extraer afirmaciones](http://127.0.0.1:8083/?page=extraer). Seleccionar una fuente registrada y ejecutar. Las fuentes A/B/C se registran literalmente; el script de registro no precarga afirmaciones. La pantalla muestra aceptadas con estado y fuente, propuestas descartadas con regla y motivo, instrucciones excluidas y contadores por ejecución. El directorio y el detalle muestran el original y su traducción separada, también para títulos de perfil de persona.
+
+La IA solo propone. `app/dia4/Schema.php` valida el contrato cerrado; `app/dia4/Verifier.php` decide evidencia, vigencia, literalidad, inferencias, experiencia, vacante, instrucciones y duplicados. `Extractor::extract` realiza como máximo dos intentos si el JSON incumple el esquema. No hay reintentos en bucle ni fallback silencioso. Si se agota cuota de Gemini, configurar Groq explícitamente y declarar la contingencia en bitácora.
+
+Reprocesar la misma fuente, proveedor, modelo y versión reutiliza una respuesta previamente validada y vuelve a ejecutar el verificador; se identifica como caché y produce cero altas para esas afirmaciones. Cambiar el prompt exige nueva versión y nueva extracción, sin sobrescribir el historial.
+
+## Validación del Día 4
+
+```powershell
+& 'C:/xampp/php/php.exe' tests/dia4.php
+.\.venv\Scripts\python.exe tests/mcp-dia4.py
+& 'C:/xampp/php/php.exe' scripts/auditar-dia4.php
+```
+
+`tests/dia4.php` usa respuestas controladas y una base temporal; no presenta fixtures como respuestas de IA. `tests/mcp-dia4.py` invoca el servidor real por stdio y comprueba SELECT y rechazo de INSERT. `scripts/auditar-dia4.php` comprueba las afirmaciones de las extracciones reales de A/B/C y el reprocesado de A.
+
+Con una clave configurada, `scripts/probar-ia-dia4.php` ejecuta el flujo real y **agrega evidencia a la base de demostración**; no es una prueba sin efectos. `scripts/modelos-gemini.php` consulta solo los nombres de modelos disponibles para la cuenta, sin imprimir la clave.
+
+Documentación: [pruebas](docs/pruebas-dia4.md), [bitácora y ubicación de VR-1 a VR-8](docs/bitacora-dia4.md), [enmiendas de diseño](docs/enmiendas-dia4.md), [revisión crítica del prompt](docs/critica-extractor-v1.md) y [instalación/contratos MCP](mcp/README.md). La demostración desde el chat de VS Code, la grabación con voz y la publicación deben verificarse como evidencia de entrega; las pruebas automatizadas no las sustituyen.
+
+## Núcleo del Día 3 y especificación previa
 
 Aplicación real en **PHP y MySQL/MariaDB**, HTML/CSS/JavaScript propios, sin frameworks. Equipo individual: **Henry Díaz Tasayco**. El proyecto organiza una ruta comercial FRP/PRFV a Las Bambas mediante expediente, fuentes, afirmaciones versionadas y directorio; no garantiza venta ni cobertura exhaustiva.
 

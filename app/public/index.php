@@ -1,13 +1,14 @@
 <?php
 declare(strict_types=1);
 require dirname(__DIR__).'/bootstrap.php';
+require dirname(__DIR__).'/dia4/Service.php';
 session_set_cookie_params(['httponly'=>true,'samesite'=>'Strict']);session_start();
 header('Content-Type: text/html; charset=utf-8');
 header("Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
 header('X-Content-Type-Options: nosniff');
 $_SESSION['csrf']??=bin2hex(random_bytes(24));
 $page=(string)($_GET['page']??'expediente');
-if(!in_array($page,['expediente','directorio','detalle','afirmacion'],true)) {http_response_code(404);$page='expediente';}
+if(!in_array($page,['expediente','directorio','detalle','afirmacion','extraer'],true)) {http_response_code(404);$page='expediente';}
 $error=null;$d=$_POST;
 function url(string $page,array $args=[]): string { return '?'.http_build_query(['page'=>$page]+$args); }
 function icon(string $name): string {
@@ -51,6 +52,11 @@ try {
  db();
  if($_SERVER['REQUEST_METHOD']==='POST') {
   if(!hash_equals($_SESSION['csrf'],(string)($_POST['csrf']??''))) throw new DomainException('La sesión del formulario caducó. Recarga la página.');
+  if($page==='extraer') {
+    if(($d['action']??'')==='register'){$sourceId=Dia4\Service::register($d);header('Location: '.url('extraer',['fuente'=>$sourceId]));exit;}
+    if(($d['action']??'')==='extract'){$sourceId=(int)($d['fuente_id']??0);$runId=Dia4\Service::run($sourceId);header('Location: '.url('extraer',['fuente'=>$sourceId,'run'=>$runId]));exit;}
+    throw new DomainException('Acción inválida.');
+  }
   if($page==='afirmacion') {
     if(isset($d['sujeto'])) { $parts=explode(':',(string)$d['sujeto']);$d['tipo']=$parts[0];$d['sujeto_id']=$parts[1]??0; }
     $id=guardarAfirmacion($d);$a=one('SELECT * FROM afirmacion WHERE id=?',[$id]);
@@ -80,26 +86,26 @@ try {
 }catch(DomainException $e){$error=$e->getMessage();http_response_code(str_starts_with($error,'Conflicto')?409:422);}
 catch(PDOException $e){error_log('PREVERIX SQLSTATE '.$e->getCode());$error='La base rechazó la operación. Revisa fuente, estados, ámbito DEMO y versión; no se sobrescribió evidencia.';http_response_code(422);}
 catch(Throwable $e){$error='No se pudo conectar con la base. Revisa MySQL y app/config.local.php según el README.';http_response_code(503);}
-$titles=['expediente'=>'Ficha de expediente','directorio'=>'Directorio de evidencias','detalle'=>'Detalle con evidencia','afirmacion'=>'Registrar o corregir'];
+$titles=['expediente'=>'Ficha de expediente','directorio'=>'Directorio de evidencias','detalle'=>'Detalle con evidencia','afirmacion'=>'Registrar o corregir','extraer'=>'Extraer afirmaciones'];
 $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 ?>
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3b"><title><?=h($titles[$page])?> · PREVERIX</title><link rel="stylesheet" href="assets/style.css?v=3"><script src="assets/app.js?v=2" defer></script></head><body>
 <a class="skip-link" href="#contenido">Ir al contenido</a>
 <aside class="sidebar"><a class="brand" href="?page=expediente"><span class="brand-mark">P</span> PREVERIX<span class="brand-sub">INTELIGENCIA COMERCIAL</span></a><div class="nav-caption">ESPACIO DE TRABAJO</div><nav aria-label="Principal">
-<?php foreach(['expediente'=>['01','Ficha del caso'],'directorio'=>['02','Directorio'],'detalle'=>['03','Evidencia e historial'],'afirmacion'=>['04','Registrar afirmación']] as $p=>$item):?>
+<?php foreach(['expediente'=>['01','Ficha del caso'],'directorio'=>['02','Directorio'],'detalle'=>['03','Evidencia e historial'],'afirmacion'=>['04','Registrar afirmación'],'extraer'=>['05','Extraer con IA']] as $p=>$item):?>
 <a class="nav-link <?=$p===$page?'active':''?>" <?=$p===$page?'aria-current="page"':''?> href="<?=h(url($p,$p==='detalle'?['tipo'=>'cargo','id'=>1]:[]))?>"><span class="nav-number"><?=$item[0]?></span><?=icon($p)?><span class="nav-label"><?=h($item[1])?></span></a><?php endforeach;?></nav>
 <div class="sidebar-bottom"><div class="workspace-status"><span class="live-dot"></span> Espacio de investigación</div><div class="profile"><span class="avatar" aria-hidden="true">HD</span><div><strong>Henry Díaz Tasayco</strong><small>Responsable del expediente</small></div></div></div></aside>
 <div class="workspace"><header class="topbar"><span class="top-breadcrumb">Espacio de trabajo <span class="slash">/</span> <strong>Reto PREVERIX</strong></span><span class="top-tag"><?=icon('shield')?> Evidencia trazable</span></header><main id="contenido" tabindex="-1">
-<div class="page-heading"><div><div class="eyebrow eyebrow-client"><img class="client-logo client-logo-compact" src="assets/images/las-bambas.png" width="1593" height="987" alt="Las Bambas"><span class="client-country">PERÚ</span></div><h1><?=h($titles[$page])?></h1><p class="subtitle">Cada dato, con su fuente. Cada cambio, con su historia.</p></div><div class="page-context"><span class="round-label">D3</span><span>Aplicación núcleo<strong>Ruta comercial R01</strong></span></div></div>
+<div class="page-heading"><div><div class="eyebrow eyebrow-client"><img class="client-logo client-logo-compact" src="assets/images/las-bambas.png" width="1593" height="987" alt="Las Bambas"><span class="client-country">PERÚ</span></div><h1><?=h($titles[$page])?></h1><p class="subtitle">Cada dato, con su fuente. Cada cambio, con su historia.</p></div><div class="page-context"><span class="round-label">D4</span><span>Motor de IA<strong>Ruta comercial R01</strong></span></div></div>
 <?php if($error):?><div class="alert error" role="alert"><?=h($error)?></div><?php endif;?>
 <?php if($flash):?><div class="alert success" role="status"><?=h($flash)?></div><?php endif;?>
-<?php try { if($page==='expediente'):
+<?php try { if($page==='extraer'): require dirname(__DIR__).'/dia4/page.php'; elseif($page==='expediente'):
  $org=one('SELECT * FROM organizacion WHERE id=1');$new=isset($_GET['nuevo']);
  $ex=$new?[]:(one('SELECT * FROM expediente WHERE id=?',[(int)($_GET['id']??1)])??[]);
  $form=$d?:$ex;
  $stats=one('SELECT (SELECT COUNT(*) FROM cargo) cargos,(SELECT COUNT(*) FROM persona) personas,(SELECT COUNT(*) FROM afirmacion WHERE es_historico=0) afirmaciones,(SELECT COUNT(*) FROM fuente) fuentes');
 ?>
-<div class="stats"><?php foreach(['cargos'=>'Cargos documentados en DEMO','personas'=>'Personas simuladas','afirmaciones'=>'Afirmaciones actuales','fuentes'=>'Fuentes registradas'] as $k=>$label):?><div class="stat stat-<?=h($k)?>"><div class="stat-heading"><span><?=h($label)?></span><span class="stat-icon"><?=icon($k)?></span></div><strong><?=h($stats[$k])?></strong><small><?=$k==='fuentes'?'3 oficiales y 3 simuladas':'Base de evidencias del reto'?></small></div><?php endforeach;?></div>
+<div class="stats"><?php foreach(['cargos'=>'Cargos documentados en DEMO','personas'=>'Personas simuladas','afirmaciones'=>'Afirmaciones actuales','fuentes'=>'Fuentes registradas'] as $k=>$label):?><div class="stat stat-<?=h($k)?>"><div class="stat-heading"><span><?=h($label)?></span><span class="stat-icon"><?=icon($k)?></span></div><strong><?=h($stats[$k])?></strong><small><?=$k==='fuentes'?'Fuentes reales y DEMO separadas':'Base de evidencias del reto'?></small></div><?php endforeach;?></div>
 <div class="columns"><section class="panel"><div class="section-heading"><div><div class="eyebrow">P1 · EXPEDIENTE <?=h($ex['id']??'NUEVO')?></div><h2><?=$new?'Crear ficha del caso':'Contexto de la oportunidad'?></h2></div><?php if(!$new):?><a class="button secondary" href="?page=expediente&amp;nuevo=1">Nueva ficha</a><?php endif;?></div>
 <form method="post" class="form-grid"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="expediente_id" value="<?=h($new?0:($ex['id']??0))?>">
 <label>Cliente *<select name="organizacion_id" required><option value="1"><?=h($org['razon_social'])?></option></select></label>
@@ -110,6 +116,7 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 <?php if($ex):?><section class="panel"><div class="section-heading"><div><span class="eyebrow">RUTA R01</span><h2>Seis hitos, pendientes de evidencia</h2></div><span class="badge neutral">Sin RFQ recibida</span></div><div class="milestones"><?php foreach(query('SELECT * FROM accion WHERE expediente_id=? ORDER BY orden',[$ex['id']]) as $a):?><div><span class="step-number"><?=h($a['orden'])?></span><b><?=h($a['paso'])?></b><?=badge($a['estado'])?></div><?php endforeach;?></div><p class="helper">Planificación académica. R01 solo termina con una RFQ recibida por vía oficial y revisada; no garantiza una venta.</p></section>
 <details class="panel"><summary>Matriz planificada del D0 · Nueve celdas</summary><div class="table-wrap"><table><thead><tr><th>Celda</th><th>Familia</th><th>Nivel</th><th>Prioridad</th><th>Investigación</th></tr></thead><tbody><?php foreach(query('SELECT * FROM celda_matriz WHERE expediente_id=? ORDER BY id',[$ex['id']]) as $c):?><tr><td><?=h($c['codigo'])?></td><td><?=h($c['familia'])?></td><td><?=h($c['nivel'])?></td><td><?=h($c['prioridad'])?></td><td><?=h($c['estado_investigacion'])?></td></tr><?php endforeach;?></tbody></table></div><p class="helper">La planificación no demuestra cobertura de toda la organización.</p></details><?php endif;?>
 <?php elseif($page==='directorio'):
+ require dirname(__DIR__).'/dia4/directory.php';
  // LEFT JOIN preserva los cargos sin titular y personas sin cargo. Los filtros se aplican por dato actual.
  $rows=query("SELECT 'cargo' tipo,c.id,c.codigo,COALESCE(a.valor,c.titulo_original) nombre,c.traduccion_es,c.familia,c.nivel,c.es_demo,a.estado_evidencia,a.vigencia,p.nombre relacion FROM cargo c LEFT JOIN vinculo v ON v.cargo_id=c.id LEFT JOIN persona p ON p.id=v.persona_id LEFT JOIN afirmacion a ON a.cargo_id=c.id AND a.atributo='titulo_original' AND a.es_historico=0 UNION ALL SELECT 'persona',p.id,p.codigo,COALESCE(a.valor,p.nombre),NULL,c.familia,c.nivel,p.es_demo,a.estado_evidencia,a.vigencia,c.titulo_original FROM persona p LEFT JOIN vinculo v ON v.persona_id=p.id LEFT JOIN cargo c ON c.id=v.cargo_id LEFT JOIN afirmacion a ON a.persona_id=p.id AND a.atributo='nombre' AND a.es_historico=0 ORDER BY tipo,id");
  $filtered=array_filter($rows,function($r){foreach(['familia','nivel','estado_evidencia','vigencia','tipo'] as $k){$v=(string)($_GET[$k]??'');if($v!==''&&$r[$k]!==$v)return false;}if(($_GET['vacios']??'')==='1'&&$r['relacion']!==null)return false;return true;});
@@ -138,6 +145,7 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 <article class="panel evidence-card <?=$a['estado_evidencia']==='Sugerido por PREVERIX'?'inference-card':''?>" id="<?=h($serie)?>"><div class="section-heading"><div><span class="eyebrow"><?=h(str_replace('_',' ',$a['atributo']))?></span><h3><?=h($a['valor'])?></h3></div><span class="version">Versión <?=h($a['version'])?> · <?=$a['es_historico']?'Histórica':'Actual'?></span></div><div class="badge-row"><?=badge($a['estado_evidencia'])?><?=badge($a['vigencia'])?><?=demo($a['es_demo'])?></div>
 <?php if($a['estado_evidencia']==='Sugerido por PREVERIX'):?><p class="inference-text">Inferencia, no hecho confirmado.</p><?php endif;?>
 <div class="evidence-layout"><div><span class="field-caption">FUENTE PRIMARIA · <?=h($f['codigo'])?></span><p><?=sourceLink($f)?></p><blockquote><?=h($a['texto_literal'])?></blockquote><p class="helper">Localizador: <?=h($a['localizador'])?>. Fuente: <?=h($f['localizador'])?>.</p><?php if($a['fuente_secundaria_id']):$f2=one('SELECT * FROM fuente WHERE id=?',[$a['fuente_secundaria_id']]);?><p>Respaldo adicional: <?=sourceLink($f2)?> · <?=h($f2['origen_independiente'])?></p><?php endif;?></div><dl class="date-list"><dt>Fecha del dato (atributo)</dt><dd><?=h($a['fecha_dato']??'No documentada')?></dd><dt>Fecha de consulta</dt><dd><?=h($f['fecha_consulta'])?></dd><dt>Fecha del documento</dt><dd><?=h($f['fecha_dato']??'No documentada')?></dd></dl></div>
+<?php if($a['traduccion_es']??null):?><p class="notice compact">Idioma original: <?=h($a['idioma_original'])?>. Traducción al español: <strong><?=h($a['traduccion_es'])?></strong>. El título original se conserva en el valor.</p><?php endif;?>
 <?php if($a['razonamiento']):?><p class="notice compact"><?=h($a['razonamiento'])?></p><?php endif;?>
 <div class="evidence-footer"><a class="button secondary" href="<?=h(url('afirmacion',['corregir'=>$a['id']]))?>">Corregir con nueva versión</a><small><?=h($a['codigo'])?> · <?=h($a['autor'])?></small></div>
 <details class="history" <?=count($versions)>1?'open':''?>><summary>Historial de versiones (<?=count($versions)?>)</summary><div class="table-wrap"><table><thead><tr><th>Versión</th><th>Valor conservado</th><th>Condición</th><th>Fuente</th><th>Motivo y autor</th></tr></thead><tbody><?php foreach($versions as $v):?><tr><td>v<?=h($v['version'])?></td><td><?=h($v['valor'])?></td><td><?=$v['es_historico']?'Versión histórica por corrección':'Versión actual'?></td><td><?=h($v['fuente_titulo'])?><small>Consulta: <?=h($v['fecha_consulta'])?></small></td><td><?=h($v['motivo_version'])?><small><?=h($v['autor'])?> · <?=h($v['creada_en'])?></small></td></tr><?php endforeach;?></tbody></table></div></details>
@@ -168,4 +176,4 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 <?php endif;
 }catch(Throwable $e){ if(!$error)echo '<div class="alert error" role="alert">'.h($e instanceof DomainException?$e->getMessage():'No se pudo cargar el contenido. Revisa la instalación y la base.').'</div>'; }
 ?>
-<footer>PREVERIX · Base de evidencias y aplicación núcleo <span>Datos DEMO ≠ hallazgos reales · <?=date('d/m/Y')?> · America/Lima</span></footer></main></div></body></html>
+<footer>PREVERIX · Motor de IA y base de evidencias <span>Datos DEMO ≠ hallazgos reales · <?=date('d/m/Y')?> · America/Lima</span></footer></main></div></body></html>

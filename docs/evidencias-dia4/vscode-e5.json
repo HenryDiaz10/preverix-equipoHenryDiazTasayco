@@ -1,0 +1,22 @@
+{
+  "fecha_local": "2026-12-07T21:55:00-05:00",
+  "tipo": "Registro de observación de la interfaz real; no es una transcripción generada de una ejecución ficticia",
+  "cliente": "Visual Studio Code, Copilot Chat",
+  "buscar_cargos": {
+    "estado_observado": "Completed",
+    "entrada": {"familia": "contratos", "nivel": "", "solo_sin_titular": true},
+    "respuesta_observada": {"cargos": [], "limite": 100, "aviso": "Directorio parcial. DEMO identifica simulaciones. Un resultado vacío no prueba inexistencia."}
+  },
+  "ver_afirmaciones": {
+    "estado_observado": "Completed",
+    "entrada": {"codigo": "DEMO-C4-eb934f2771382e0b47031ea2"},
+    "afirmaciones_observadas": 5,
+    "estado_evidencia": "Reportado por tercero",
+    "vigencia": "vigente con evidencia",
+    "fuente": "DEMO-F-C",
+    "fecha_dato": "2026-11-03",
+    "fecha_consulta": "2026-12-07"
+  },
+  "permisos_bd": {"usuario": "preverix_mcp@127.0.0.1", "permiso": "SELECT", "insert_rechazado": true, "error_mysql": 1142},
+  "video": "Pendiente de grabación y publicación por el responsable"
+}

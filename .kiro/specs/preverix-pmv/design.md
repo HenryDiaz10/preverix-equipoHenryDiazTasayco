@@ -698,3 +698,8 @@ CHECK (
 ```
 
 Mantener `fuente_oficial_id` nullable permite la persona simulada, no una persona real sin respaldo. La FK comprueba existencia y PHP verifica que la fuente sea oficial, publique el nombre y pertenezca al cliente, con pasaje identificable. Nombre manifiestamente ficticio y exclusión de contactos siguen en `PoliticaDatosValidator`. Probar la aplicación efectiva del CHECK en la instancia MySQL seleccionada; no asumir que basta escribirlo. Si el entorno no lo aplica, fijar una instancia MySQL compatible o usar una restricción equivalente mediante trigger validado, conservando el rechazo también en PHP. Ninguna prueba acepta una persona real sin fuente.
+
+
+### D-17. Motor de IA del Día 4
+
+Para esta entrega prevalecen las [enmiendas del Día 4](../../../docs/enmiendas-dia4.md), que sustituyen el contrato del extractor por el esquema obligatorio del Documento 4, agregan tipo de fuente, extracción, descartes e idempotencia y definen el MCP de solo lectura. Las reglas VR-1 a VR-8 se ubican en la [bitácora](../../../docs/bitacora-dia4.md). El resto del diseño conserva su alcance previo.

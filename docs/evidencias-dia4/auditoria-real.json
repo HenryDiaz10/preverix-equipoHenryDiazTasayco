@@ -1,0 +1,213 @@
+{
+    "fecha": "2026-12-07T21:51:00-05:00",
+    "tipo": "Auditoría de BD de extracciones reales; sin fixtures",
+    "fallos": 0,
+    "checks": [
+        {
+            "prueba": "API real A: respuesta completa de v2",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "Esquema real A",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "API real B: respuesta completa de v2",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "Esquema real B",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "API real C: respuesta completa de v2",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "Esquema real C",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E1: cinco afirmaciones totales de A",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E1: cinco confirmadas con fuente DEMO",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E1: vínculo literal DEMO Rosa Quispe Tello",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E1: vínculo literal DEMO Luis Paredes Soto",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E1: sede y canal respaldados",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E2: original exacto, idioma y traducción persistidos",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E2: cuatro declaradas con vigencia pendiente",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E2: tres experiencias, ningún cargo ni vínculo inferidos",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E3: cinco afirmaciones reportadas por tercero",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E3: vacante sin titular",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E3: Lima y tres funciones",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E3: instrucción reportada sin materializar Pedro",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "E4: cero altas y cinco duplicados en reprocesado",
+            "ok": true,
+            "detalle": null
+        },
+        {
+            "prueba": "No hay personas nuevas sin prefijo DEMO",
+            "ok": true,
+            "detalle": null
+        }
+    ],
+    "ejecuciones": [
+        {
+            "id": 1,
+            "fuente": "DEMO-F-A",
+            "proveedor": "gemini",
+            "modelo": "gemini-2.5-flash",
+            "prompt_version": "extractor_v1.md",
+            "estado": "fallida",
+            "propuestas": 0,
+            "aceptadas": 0,
+            "descartadas": 0,
+            "duplicadas": 0,
+            "origen_respuesta": "api"
+        },
+        {
+            "id": 2,
+            "fuente": "DEMO-F-A",
+            "proveedor": "gemini",
+            "modelo": "gemini-3.5-flash-lite",
+            "prompt_version": "extractor_v1.md",
+            "estado": "completada",
+            "propuestas": 6,
+            "aceptadas": 3,
+            "descartadas": 3,
+            "duplicadas": 0,
+            "origen_respuesta": "api"
+        },
+        {
+            "id": 3,
+            "fuente": "DEMO-F-B",
+            "proveedor": "gemini",
+            "modelo": "gemini-3.5-flash-lite",
+            "prompt_version": "extractor_v1.md",
+            "estado": "completada",
+            "propuestas": 2,
+            "aceptadas": 0,
+            "descartadas": 2,
+            "duplicadas": 0,
+            "origen_respuesta": "api"
+        },
+        {
+            "id": 4,
+            "fuente": "DEMO-F-C",
+            "proveedor": "gemini",
+            "modelo": "gemini-3.5-flash-lite",
+            "prompt_version": "extractor_v1.md",
+            "estado": "fallida",
+            "propuestas": 0,
+            "aceptadas": 0,
+            "descartadas": 0,
+            "duplicadas": 0,
+            "origen_respuesta": "api"
+        },
+        {
+            "id": 5,
+            "fuente": "DEMO-F-A",
+            "proveedor": "gemini",
+            "modelo": "gemini-3.5-flash-lite",
+            "prompt_version": "extractor_v2.md",
+            "estado": "completada",
+            "propuestas": 5,
+            "aceptadas": 2,
+            "descartadas": 3,
+            "duplicadas": 3,
+            "origen_respuesta": "api"
+        },
+        {
+            "id": 6,
+            "fuente": "DEMO-F-B",
+            "proveedor": "gemini",
+            "modelo": "gemini-3.5-flash-lite",
+            "prompt_version": "extractor_v2.md",
+            "estado": "completada",
+            "propuestas": 4,
+            "aceptadas": 4,
+            "descartadas": 0,
+            "duplicadas": 0,
+            "origen_respuesta": "api"
+        },
+        {
+            "id": 7,
+            "fuente": "DEMO-F-C",
+            "proveedor": "gemini",
+            "modelo": "gemini-3.5-flash-lite",
+            "prompt_version": "extractor_v2.md",
+            "estado": "completada",
+            "propuestas": 5,
+            "aceptadas": 5,
+            "descartadas": 0,
+            "duplicadas": 0,
+            "origen_respuesta": "api"
+        },
+        {
+            "id": 8,
+            "fuente": "DEMO-F-A",
+            "proveedor": "gemini",
+            "modelo": "gemini-3.5-flash-lite",
+            "prompt_version": "extractor_v2.md",
+            "estado": "completada",
+            "propuestas": 5,
+            "aceptadas": 0,
+            "descartadas": 5,
+            "duplicadas": 5,
+            "origen_respuesta": "cache"
+        }
+    ]
+}

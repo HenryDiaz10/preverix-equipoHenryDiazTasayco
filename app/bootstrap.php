@@ -3,8 +3,8 @@ declare(strict_types=1);
 date_default_timezone_set('America/Lima');
 const EVIDENCIAS = ['Confirmado por el cliente','Declarado por el profesional','Corroborado por fuentes independientes','Reportado por tercero','Sugerido por PREVERIX','Pendiente o en conflicto','Validado por el usuario'];
 const VIGENCIAS = ['vigente con evidencia','vigencia pendiente','histórico'];
-const FAMILIAS = ['Dirección de la cadena de suministro','Compras de bienes','Materiales y almacenes'];
-const NIVELES = ['Gerencia','Jefatura/superintendencia','Profesional'];
+const FAMILIAS = ['Dirección de la cadena de suministro','Compras de bienes','Materiales y almacenes','Contratos','Sin determinar'];
+const NIVELES = ['Gerencia','Jefatura/superintendencia','Profesional','Sin determinar'];
 function db(): PDO {
     static $pdo;
     if ($pdo) return $pdo;
