@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-12-08 22:41:48",
+  "zona_horaria": "America/Lima",
+  "n8n_version": "2.49.7",
+  "modo": "local (127.0.0.1:5678 -> 127.0.0.1:8083)",
+  "workflow_id": "sbfBHGFhgnrQK39D",
+  "workflow_archivo": "n8n/flujo_auditoria.json",
+  "nodos": [
+    "1. Disparador manual",
+    "2. HTTP Request - Auditar vacios",
+    "3. IF - Hay vacios",
+    "4. Gemini - Resumen 5 lineas",
+    "5. HTTP Request - Guardar informe"
+  ],
+  "estado_ejecucion": "success",
+  "credenciales_en_json": false,
+  "informe_guardado": {
+    "id": 1,
+    "expediente_id": 1,
+    "origen": "n8n",
+    "total_vacios": 6,
+    "estado_auditoria": "con_vacios",
+    "longitud": 504,
+    "resumen": "El expediente 1 presenta seis vacíos en las nueve celdas evaluadas de la matriz PREVERIX.\nExisten tres celdas con evidencia parcial y dos celdas catalogadas únicamente como sugeridas.\nUna celda adicional se encuentra sin evidencia debido a que sus registros poseen vigencia histórica.\nLas familias afectadas corresponden a dirección de la cadena de suministro, compras de bienes y materiales.\nLas tareas correctivas exigen confirmar fuentes oficiales e institucionales de Las Bambas y levantar evidencia.",
+    "creada_en": "2026-12-08 22:41:48"
+  },
+  "validacion_negativa_1005_chars": {
+    "http_status": 422,
+    "resultado": "Rechazado por superar el límite de 1000 caracteres."
+  }
+}

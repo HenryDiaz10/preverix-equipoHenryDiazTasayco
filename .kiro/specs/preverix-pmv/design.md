@@ -703,3 +703,7 @@ Mantener `fuente_oficial_id` nullable permite la persona simulada, no una person
 ### D-17. Motor de IA del Día 4
 
 Para esta entrega prevalecen las [enmiendas del Día 4](../../../docs/enmiendas-dia4.md), que sustituyen el contrato del extractor por el esquema obligatorio del Documento 4, agregan tipo de fuente, extracción, descartes e idempotencia y definen el MCP de solo lectura. Las reglas VR-1 a VR-8 se ubican en la [bitácora](../../../docs/bitacora-dia4.md). El resto del diseño conserva su alcance previo.
+
+### D-18. Agentes y orquestación del Día 5
+
+Para esta entrega prevalecen las [enmiendas del Día 5](../../../docs/enmiendas-dia5.md): auditor determinista de vacíos en código (`app/dia5/Auditor.php`) con los cinco estados de celda y frase textual obligatoria de cierre, mapa 3×3 interactivo, agente estratega R01 por Ruta A (`app/dia5/Strategist.php` con cuatro herramientas de solo lectura bajo `preverix_mcp`, replicadas además en `mcp/servidor.py`), validador estricto del Plan R01 (`app/dia5/PlanValidator.php`), reporte exportable a PDF (`?page=reporte`) y flujo n8n de cinco nodos (`n8n/flujo_auditoria.json`) conectado a `api/auditoria.php` y `api/informe.php` sin credenciales incrustadas ni envíos externos.

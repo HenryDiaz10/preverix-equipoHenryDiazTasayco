@@ -1,4 +1,42 @@
-# PREVERIX · Día 4 · Motor de IA y evidencia verificable
+# PREVERIX · Día 5 · Agentes y orquestación
+
+Equipo individual: **Henry Díaz Tasayco**. Continúa la base PHP/MySQL y el motor de IA del Día 4 en este mismo repositorio. Incorpora auditor determinista de vacíos en código, mapa 3 × 3 familia × nivel, agente estratega R01 (Ruta A con Gemini Function Calling y cuatro herramientas de solo lectura bajo `preverix_mcp`, también disponibles en `mcp/servidor.py`), validador estricto del Plan R01 en PHP, reporte imprimible a PDF y flujo de cinco nodos en n8n.
+
+## Instalar o actualizar el Día 5
+
+Con MySQL iniciado y la base del Día 4 existente (sin borrar datos ni reimportar `seed.sql`):
+
+```powershell
+& 'C:/xampp/php/php.exe' scripts/migrar-dia5.php
+& 'C:/xampp/php/php.exe' -S 127.0.0.1:8083 -t app/public
+```
+
+Pantallas nuevas del Día 5:
+- **Auditor y mapa 3 × 3**: [http://127.0.0.1:8083/?page=mapa](http://127.0.0.1:8083/?page=mapa) (incluye modo simulación A2 en `?page=mapa&simular=1` e informes de n8n).
+- **Agente Estratega R01 (Ruta A)**: [http://127.0.0.1:8083/?page=agente](http://127.0.0.1:8083/?page=agente) (chat con trazas `SELECT`, propuesta validada de Plan R01 y botón «Aceptar plan»).
+- **Reporte R01 exportable a PDF**: [http://127.0.0.1:8083/?page=reporte](http://127.0.0.1:8083/?page=reporte) (ejemplo exportado en `docs/reporte-r01.pdf`).
+- **Endpoints de orquestación n8n**: `GET /api/auditoria.php` y `POST/GET /api/informe.php`.
+
+Para levantar **n8n local** (sin exponer claves en el repositorio):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/iniciar-n8n.ps1
+```
+
+Importar `n8n/flujo_auditoria.json` (cinco nodos, sin credenciales incrustadas) en [http://127.0.0.1:5678](http://127.0.0.1:5678) y ejecutar el flujo manualmente.
+
+## Validación del Día 5
+
+```powershell
+& 'C:/xampp/php/php.exe' tests/dia5.php
+.\.venv\Scripts\python.exe tests/mcp-dia5.py
+```
+
+Documentación del Día 5: [pruebas y transcripciones A1–A5](docs/pruebas-dia5.md), [bitácora](docs/bitacora-dia5.md), [enmiendas de diseño](docs/enmiendas-dia5.md), [crítica del prompt](docs/critica-estratega-v1.md), [reporte PDF](docs/reporte-r01.pdf) y [flujo n8n exportado](n8n/flujo_auditoria.json).
+
+---
+
+## Día 4 · Motor de IA y evidencia verificable
 
 Equipo individual: **Henry Díaz Tasayco**. Continúa la base PHP/MySQL del Día 3 en este mismo repositorio. Incorpora extracción con Gemini, ocho reglas PHP, registro de descartes y servidor MCP Python de solo lectura.
 

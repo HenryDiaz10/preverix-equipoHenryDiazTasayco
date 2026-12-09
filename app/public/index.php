@@ -2,13 +2,18 @@
 declare(strict_types=1);
 require dirname(__DIR__).'/bootstrap.php';
 require dirname(__DIR__).'/dia4/Service.php';
+require dirname(__DIR__).'/dia5/Auditor.php';
+require dirname(__DIR__).'/dia5/Tools.php';
+require dirname(__DIR__).'/dia5/PlanValidator.php';
+require dirname(__DIR__).'/dia5/Strategist.php';
 session_set_cookie_params(['httponly'=>true,'samesite'=>'Strict']);session_start();
+ob_start();
 header('Content-Type: text/html; charset=utf-8');
 header("Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
 header('X-Content-Type-Options: nosniff');
 $_SESSION['csrf']??=bin2hex(random_bytes(24));
 $page=(string)($_GET['page']??'expediente');
-if(!in_array($page,['expediente','directorio','detalle','afirmacion','extraer'],true)) {http_response_code(404);$page='expediente';}
+if(!in_array($page,['expediente','directorio','detalle','afirmacion','extraer','mapa','agente','reporte'],true)) {http_response_code(404);$page='expediente';}
 $error=null;$d=$_POST;
 function url(string $page,array $args=[]): string { return '?'.http_build_query(['page'=>$page]+$args); }
 function icon(string $name): string {
@@ -25,6 +30,10 @@ function icon(string $name): string {
   'check'=>'<path d="m5 12 4 4L19 6"/>',
   'spark'=>'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>',
   'clock'=>'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  'extraer'=>'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>',
+  'mapa'=>'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  'agente'=>'<path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 10h8M8 13h5"/>',
+  'reporte'=>'<path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>',
  ];
  return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'.($paths[$name]??$paths['detalle']).'</svg>';
 }
@@ -57,6 +66,38 @@ try {
     if(($d['action']??'')==='extract'){$sourceId=(int)($d['fuente_id']??0);$runId=Dia4\Service::run($sourceId);header('Location: '.url('extraer',['fuente'=>$sourceId,'run'=>$runId]));exit;}
     throw new DomainException('Acción inválida.');
   }
+  if($page==='agente') {
+    $expId=max(1,(int)($d['expediente_id']??1));
+    $act=(string)($d['action']??'');
+    if($act==='ask') {
+      $res=(new Dia5\Strategist())->ask((string)($d['pregunta']??''),$expId);
+      $_SESSION['flash']=$res['rechazada_escritura']?'Solicitud de modificación rechazada: el agente es de solo lectura.':'Consulta respondida usando '.count($res['herramientas']).' llamadas de solo lectura.';
+      header('Location: '.url('agente',['expediente'=>$expId]).'#historial-agente');exit;
+    }
+    if($act==='propose_plan') {
+      $res=(new Dia5\Strategist())->proposePlan($expId,(string)($d['contexto']??''));
+      $_SESSION['flash']='Plan R01 #'.$res['plan_id'].' validado por PHP ('.count($res['plan']['plan_r01']).' pasos). Revísalo y pulsa «Aceptar plan» para guardar las acciones.';
+      header('Location: '.url('agente',['expediente'=>$expId]).'#plan-actual');exit;
+    }
+    if($act==='import_plan') {
+      $validated=Dia5\PlanValidator::validate((string)($d['plan_json']??''),Dia5\Tools::readonlyDb());
+      $planId=Dia5\PlanValidator::saveProposal(db(),$expId,$validated,'manual','importacion_json',Dia5\Strategist::promptVersion(),[]);
+      $_SESSION['flash']='Plan JSON validado por PHP y cargado como propuesta #'.$planId.'. Revísalo antes de aceptar.';
+      header('Location: '.url('agente',['expediente'=>$expId]).'#plan-actual');exit;
+    }
+    if($act==='accept_plan') {
+      $planId=(int)($d['plan_id']??0);
+      $count=Dia5\PlanValidator::acceptPlan(db(),$planId);
+      $_SESSION['flash']='Plan #'.$planId.' aceptado: se guardaron '.$count.' acciones como pendientes en la base. Ya puedes exportar el Reporte R01.';
+      header('Location: '.url('agente',['expediente'=>$expId]).'#acciones-guardadas');exit;
+    }
+    if($act==='reject_plan') {
+      Dia5\PlanValidator::rejectPlan(db(),(int)($d['plan_id']??0));
+      $_SESSION['flash']='Propuesta descartada. No se guardaron acciones.';
+      header('Location: '.url('agente',['expediente'=>$expId]));exit;
+    }
+    throw new DomainException('Acción de agente inválida.');
+  }
   if($page==='afirmacion') {
     if(isset($d['sujeto'])) { $parts=explode(':',(string)$d['sujeto']);$d['tipo']=$parts[0];$d['sujeto_id']=$parts[1]??0; }
     $id=guardarAfirmacion($d);$a=one('SELECT * FROM afirmacion WHERE id=?',[$id]);
@@ -86,20 +127,20 @@ try {
 }catch(DomainException $e){$error=$e->getMessage();http_response_code(str_starts_with($error,'Conflicto')?409:422);}
 catch(PDOException $e){error_log('PREVERIX SQLSTATE '.$e->getCode());$error='La base rechazó la operación. Revisa fuente, estados, ámbito DEMO y versión; no se sobrescribió evidencia.';http_response_code(422);}
 catch(Throwable $e){$error='No se pudo conectar con la base. Revisa MySQL y app/config.local.php según el README.';http_response_code(503);}
-$titles=['expediente'=>'Ficha de expediente','directorio'=>'Directorio de evidencias','detalle'=>'Detalle con evidencia','afirmacion'=>'Registrar o corregir','extraer'=>'Extraer afirmaciones'];
+$titles=['expediente'=>'Ficha de expediente','directorio'=>'Directorio de evidencias','detalle'=>'Detalle con evidencia','afirmacion'=>'Registrar o corregir','extraer'=>'Extraer afirmaciones','mapa'=>'Auditor de vacíos y mapa','agente'=>'Agente estratega R01','reporte'=>'Reporte R01 exportable'];
 $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 ?>
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3b"><title><?=h($titles[$page])?> · PREVERIX</title><link rel="stylesheet" href="assets/style.css?v=3"><script src="assets/app.js?v=2" defer></script></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3b"><title><?=h($titles[$page])?> · PREVERIX</title><link rel="stylesheet" href="assets/style.css?v=4"><script src="assets/app.js?v=3" defer></script></head><body>
 <a class="skip-link" href="#contenido">Ir al contenido</a>
 <aside class="sidebar"><a class="brand" href="?page=expediente"><span class="brand-mark">P</span> PREVERIX<span class="brand-sub">INTELIGENCIA COMERCIAL</span></a><div class="nav-caption">ESPACIO DE TRABAJO</div><nav aria-label="Principal">
-<?php foreach(['expediente'=>['01','Ficha del caso'],'directorio'=>['02','Directorio'],'detalle'=>['03','Evidencia e historial'],'afirmacion'=>['04','Registrar afirmación'],'extraer'=>['05','Extraer con IA']] as $p=>$item):?>
+<?php foreach(['expediente'=>['01','Ficha del caso'],'directorio'=>['02','Directorio'],'detalle'=>['03','Evidencia e historial'],'afirmacion'=>['04','Registrar afirmación'],'extraer'=>['05','Extraer con IA'],'mapa'=>['06','Auditor y mapa'],'agente'=>['07','Agente R01'],'reporte'=>['08','Reporte R01']] as $p=>$item):?>
 <a class="nav-link <?=$p===$page?'active':''?>" <?=$p===$page?'aria-current="page"':''?> href="<?=h(url($p,$p==='detalle'?['tipo'=>'cargo','id'=>1]:[]))?>"><span class="nav-number"><?=$item[0]?></span><?=icon($p)?><span class="nav-label"><?=h($item[1])?></span></a><?php endforeach;?></nav>
 <div class="sidebar-bottom"><div class="workspace-status"><span class="live-dot"></span> Espacio de investigación</div><div class="profile"><span class="avatar" aria-hidden="true">HD</span><div><strong>Henry Díaz Tasayco</strong><small>Responsable del expediente</small></div></div></div></aside>
 <div class="workspace"><header class="topbar"><span class="top-breadcrumb">Espacio de trabajo <span class="slash">/</span> <strong>Reto PREVERIX</strong></span><span class="top-tag"><?=icon('shield')?> Evidencia trazable</span></header><main id="contenido" tabindex="-1">
-<div class="page-heading"><div><div class="eyebrow eyebrow-client"><img class="client-logo client-logo-compact" src="assets/images/las-bambas.png" width="1593" height="987" alt="Las Bambas"><span class="client-country">PERÚ</span></div><h1><?=h($titles[$page])?></h1><p class="subtitle">Cada dato, con su fuente. Cada cambio, con su historia.</p></div><div class="page-context"><span class="round-label">D4</span><span>Motor de IA<strong>Ruta comercial R01</strong></span></div></div>
+<div class="page-heading"><div><div class="eyebrow eyebrow-client"><img class="client-logo client-logo-compact" src="assets/images/las-bambas.png" width="1593" height="987" alt="Las Bambas"><span class="client-country">PERÚ</span></div><h1><?=h($titles[$page])?></h1><p class="subtitle">Cada dato, con su fuente. Cada cambio, con su historia.</p></div><div class="page-context"><span class="round-label">D5</span><span>Agentes y orquestación<strong>Ruta comercial R01</strong></span></div></div>
 <?php if($error):?><div class="alert error" role="alert"><?=h($error)?></div><?php endif;?>
 <?php if($flash):?><div class="alert success" role="status"><?=h($flash)?></div><?php endif;?>
-<?php try { if($page==='extraer'): require dirname(__DIR__).'/dia4/page.php'; elseif($page==='expediente'):
+<?php try { if($page==='extraer'): require dirname(__DIR__).'/dia4/page.php'; elseif($page==='mapa'): require dirname(__DIR__).'/dia5/mapa.php'; elseif($page==='agente'): require dirname(__DIR__).'/dia5/agente.php'; elseif($page==='reporte'): require dirname(__DIR__).'/dia5/reporte.php'; elseif($page==='expediente'):
  $org=one('SELECT * FROM organizacion WHERE id=1');$new=isset($_GET['nuevo']);
  $ex=$new?[]:(one('SELECT * FROM expediente WHERE id=?',[(int)($_GET['id']??1)])??[]);
  $form=$d?:$ex;
@@ -113,7 +154,7 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 <div class="full decision-row"><span>Profundidad <b>Estándar</b></span><span>Modo <b>Desde cero</b></span><span>Reporte previsto <b>PDF</b></span></div>
 <p class="helper full">Decisiones del D0: alcance acotado a tres familias y niveles; investigación inicial sin expediente previo; PDF para compartir el resultado en una fase posterior.</p><div class="full form-actions"><button type="submit"><?=$new?'Crear expediente':'Guardar cambios'?></button><span class="helper">* Campos obligatorios</span></div></form></section>
 <aside class="panel context"><span class="eyebrow">ORGANIZACIÓN REAL</span><h2 class="client-logo-heading"><img class="client-logo" src="assets/images/las-bambas.png" width="1593" height="987" alt="<?=h($org['nombre_comercial'])?>"></h2><p><?=h($org['razon_social'])?></p><dl><dt>Dominio oficial</dt><dd><?=h($org['dominio_oficial'])?></dd><dt>Alias español / inglés</dt><dd><?=h($org['alias_es'])?> / <?=h($org['alias_en'])?></dd><dt>Ruta</dt><dd>R01 · Primera RFQ oficial</dd></dl><a class="text-link" href="?page=detalle&amp;tipo=organizacion&amp;id=1">Consultar respaldo oficial →</a><div class="notice">Los cargos y las personas son simulados. No representan el organigrama real ni acreditan autoridad de compra.</div></aside></div>
-<?php if($ex):?><section class="panel"><div class="section-heading"><div><span class="eyebrow">RUTA R01</span><h2>Seis hitos, pendientes de evidencia</h2></div><span class="badge neutral">Sin RFQ recibida</span></div><div class="milestones"><?php foreach(query('SELECT * FROM accion WHERE expediente_id=? ORDER BY orden',[$ex['id']]) as $a):?><div><span class="step-number"><?=h($a['orden'])?></span><b><?=h($a['paso'])?></b><?=badge($a['estado'])?></div><?php endforeach;?></div><p class="helper">Planificación académica. R01 solo termina con una RFQ recibida por vía oficial y revisada; no garantiza una venta.</p></section>
+<?php if($ex):?><section class="panel"><div class="section-heading"><div><span class="eyebrow">RUTA R01</span><h2>Seis hitos, pendientes de evidencia</h2></div><span class="badge neutral">Sin RFQ recibida</span></div><div class="milestones"><?php foreach(query('SELECT * FROM accion WHERE expediente_id=? AND plan_r01_id IS NULL ORDER BY orden',[$ex['id']]) as $a):?><div><span class="step-number"><?=h($a['orden'])?></span><b><?=h($a['paso'])?></b><?=badge($a['estado'])?></div><?php endforeach;?></div><p class="helper">Planificación académica. R01 solo termina con una RFQ recibida por vía oficial y revisada; no garantiza una venta. <a href="<?=h(url('agente'))?>">Ir al Agente R01</a> · <a href="<?=h(url('reporte'))?>">Reporte R01</a>.</p></section>
 <details class="panel"><summary>Matriz planificada del D0 · Nueve celdas</summary><div class="table-wrap"><table><thead><tr><th>Celda</th><th>Familia</th><th>Nivel</th><th>Prioridad</th><th>Investigación</th></tr></thead><tbody><?php foreach(query('SELECT * FROM celda_matriz WHERE expediente_id=? ORDER BY id',[$ex['id']]) as $c):?><tr><td><?=h($c['codigo'])?></td><td><?=h($c['familia'])?></td><td><?=h($c['nivel'])?></td><td><?=h($c['prioridad'])?></td><td><?=h($c['estado_investigacion'])?></td></tr><?php endforeach;?></tbody></table></div><p class="helper">La planificación no demuestra cobertura de toda la organización.</p></details><?php endif;?>
 <?php elseif($page==='directorio'):
  require dirname(__DIR__).'/dia4/directory.php';
@@ -176,4 +217,4 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 <?php endif;
 }catch(Throwable $e){ if(!$error)echo '<div class="alert error" role="alert">'.h($e instanceof DomainException?$e->getMessage():'No se pudo cargar el contenido. Revisa la instalación y la base.').'</div>'; }
 ?>
-<footer>PREVERIX · Motor de IA y base de evidencias <span>Datos DEMO ≠ hallazgos reales · <?=date('d/m/Y')?> · America/Lima</span></footer></main></div></body></html>
+<footer>PREVERIX · Agentes, auditoría y base de evidencias <span>Datos DEMO ≠ hallazgos reales · <?=date('d/m/Y')?> · America/Lima</span></footer></main></div></body></html>

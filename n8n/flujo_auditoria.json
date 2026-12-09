@@ -1,0 +1,190 @@
+{
+  "name": "PREVERIX Dia 5 - Auditoria automatizada de vacios",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "node-1-disparador",
+      "name": "1. Disparador manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8083/api/auditoria.php?expediente=1",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-2-auditoria",
+      "name": "2. HTTP Request - Auditar vacios",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-hay-vacios",
+              "leftValue": "={{ $json.vacios.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-3-if-vacios",
+      "name": "3. IF - Hay vacios",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Redacta un resumen ejecutivo de EXACTAMENTE 5 líneas en español sobre los vacíos de auditoría del siguiente JSON de PREVERIX. Reglas estrictas: usa SOLO los datos del JSON recibido; no inventes cargos, nombres ni correos; no declares cobertura total; mantén el texto por debajo de 900 caracteres.\\n\\nJSON DEL AUDITOR:\\n' + JSON.stringify({ expediente_id: $json.expediente_id, avance_matriz: $json.avance_matriz, vacios: $json.vacios, mensaje_cierre: $json.mensaje_cierre }) }] }], generationConfig: { temperature: 0.1, maxOutputTokens: 350 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "node-4-gemini-resumen",
+      "name": "4. Gemini - Resumen 5 lineas",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8083/api/informe.php",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ expediente_id: $('2. HTTP Request - Auditar vacios').item.json.expediente_id || 1, origen: 'n8n', total_vacios: $('2. HTTP Request - Auditar vacios').item.json.vacios.length, estado_auditoria: $('2. HTTP Request - Auditar vacios').item.json.vacios.length > 0 ? 'con_vacios' : 'sin_vacios_detectados', resumen: ($('2. HTTP Request - Auditar vacios').item.json.vacios.length > 0 ? (($json.candidates && $json.candidates[0] && $json.candidates[0].content && $json.candidates[0].content.parts && $json.candidates[0].content.parts[0] && $json.candidates[0].content.parts[0].text) ? $json.candidates[0].content.parts[0].text.trim() : 'Resumen no disponible') : 'Sin vacíos detectados en las fuentes registradas; esto no prueba que no existan otros cargos').slice(0, 990) }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-5-guardar-informe",
+      "name": "5. HTTP Request - Guardar informe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "1. Disparador manual": {
+      "main": [
+        [
+          {
+            "node": "2. HTTP Request - Auditar vacios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. HTTP Request - Auditar vacios": {
+      "main": [
+        [
+          {
+            "node": "3. IF - Hay vacios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. IF - Hay vacios": {
+      "main": [
+        [
+          {
+            "node": "4. Gemini - Resumen 5 lineas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "5. HTTP Request - Guardar informe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Gemini - Resumen 5 lineas": {
+      "main": [
+        [
+          {
+            "node": "5. HTTP Request - Guardar informe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "preverix-dia5-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

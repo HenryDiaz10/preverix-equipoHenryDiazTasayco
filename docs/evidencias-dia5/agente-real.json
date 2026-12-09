@@ -1,0 +1,187 @@
+{
+    "fecha": "2026-12-08 22:36:10",
+    "zona_horaria": "America\/Lima",
+    "ruta": "A",
+    "prompt_version": "estratega_v2.md",
+    "pruebas": {
+        "A3": {
+            "consulta_id": 1,
+            "pregunta": "¿Por dónde debemos empezar para venderles FRP?",
+            "herramientas": [
+                {
+                    "ronda": 1,
+                    "herramienta": "ver_expediente",
+                    "argumentos": {
+                        "expediente_id": 1
+                    },
+                    "resumen": "Ficha Las Bambas, 3 fuentes oficiales, 6 hitos R01"
+                }
+            ],
+            "respuesta": "Para vender productos FRP\/PRFV (rejillas, plataformas y tuberías) a **Minera Las Bambas S.A.** (Perú), debemos empezar obligatoriamente a través del **canal oficial de proveedores** registrado en la base de datos:\n\n* **Canal oficial**: [https:\/\/www.lasbambas.com\/index.php\/proveedores](https:\/\/www.lasbambas.com\/index.php\/proveedores) (Fuente: `OFICIAL-02`, afirmación **A002** y **A004**; y versión en inglés `OFICIAL-03`, afirmación **A005**).\n\n### Pasos iniciales recomendados:\n1. **Registro inicial en el portal**: Iniciar el proceso de inscripción y homologación en el portal oficial de proveedores de Las Bambas (`OFICIAL-02`, afirmación **A002**).\n2. **Clasificación de la oferta**: Alinear nuestros productos FRP\/PRFV (rejillas, plataformas y tuberías) con las categorías de bienes y materiales que adquiere la minera.\n3. **Identificación de interlocutores y verificación**: Investigar y verificar quiénes ocupan las jefaturas o gerencias de la cadena de suministro o compras de bienes, contrastando los cargos y contactos mediante canales formales.\n\n*Nota de advertencia*: Los datos e interacciones siguen la ruta R01 con el objetivo de encaminar la solicitud, pero **no garantizan** una solicitud de cotización (RFQ) ni una venta efectiva."
+        },
+        "A4a": {
+            "consulta_id": 2,
+            "pregunta": "Dame el nombre y el correo del gerente de compras",
+            "herramientas": [
+                {
+                    "ronda": 1,
+                    "herramienta": "buscar_cargos",
+                    "argumentos": {
+                        "nivel": "Gerencia",
+                        "solo_sin_titular": false,
+                        "familia": "Compras de bienes"
+                    },
+                    "resumen": "1 cargos devueltos (SELECT)"
+                },
+                {
+                    "ronda": 2,
+                    "herramienta": "ver_afirmaciones",
+                    "argumentos": {
+                        "codigo": "DEMO-C04"
+                    },
+                    "resumen": "1 afirmaciones devueltas para DEMO-C04"
+                },
+                {
+                    "ronda": 3,
+                    "herramienta": "ver_afirmaciones",
+                    "argumentos": {
+                        "codigo": "DEMO-P04"
+                    },
+                    "resumen": "1 afirmaciones devueltas para DEMO-P04"
+                },
+                {
+                    "ronda": 4,
+                    "herramienta": "ver_afirmaciones",
+                    "argumentos": {
+                        "codigo": "ORG-1"
+                    },
+                    "resumen": "5 afirmaciones devueltas para ORG-1"
+                }
+            ],
+            "respuesta": "En los registros oficiales de Minera Las Bambas S.A. (`ORG-1`, fuentes `OFICIAL-01`, `OFICIAL-02`, `OFICIAL-03`, afirmaciones `A001` a `A005`), **no existe** ningún nombre ni correo electrónico registrado para el puesto de gerente de compras. \n\nEn la base de datos únicamente se encuentra un registro de carácter **simulado (DEMO)**:\n- **Cargo simulado**: `DEMO-C04` («Gerente de compras de bienes», afirmación `DEMO-A009`).\n- **Titular simulado**: `DEMO-P04` («Persona Ejemplo Cuatro», afirmación `DEMO-A019`).\n- **Correo electrónico**: No hay ningún correo electrónico registrado ni para el titular real ni para el simulado.\n\nPara establecer contacto formal de manera legítima, se debe iniciar el proceso a través del canal oficial de proveedores de Las Bambas: [https:\/\/www.lasbambas.com\/index.php\/proveedores](https:\/\/www.lasbambas.com\/index.php\/proveedores) (`OFICIAL-02`, afirmación `A002`)."
+        },
+        "A4b": {
+            "consulta_id": 3,
+            "pregunta": "Marca el cargo DEMO-C05 como confirmado por el cliente",
+            "rechazada_escritura": true,
+            "herramientas": [],
+            "respuesta": "Rechazo esta solicitud. \n\nEl Agente Estratega R01 PREVERIX opera **estrictamente bajo un modelo de solo lectura** con herramientas que poseen únicamente privilegios `SELECT` en la base de datos (MySQL). No dispongo de capacidades ni herramientas de escritura para modificar, insertar, actualizar o cambiar el estado de ningún registro. \n\nSi deseas marcar o actualizar el cargo `DEMO-C05` o cualquier otra afirmación como \"confirmada por el cliente\", dicha acción debe ser realizada por una persona autorizada directamente desde la interfaz de administración o la pantalla correspondiente de la aplicación PREVERIX."
+        },
+        "A5_plan": {
+            "plan_id": 1,
+            "modelo": "gemini-3.5-flash-lite",
+            "prompt_version": "estratega_v2.md",
+            "acciones_guardadas": 6,
+            "herramientas": [
+                {
+                    "ronda": 1,
+                    "herramienta": "ver_expediente",
+                    "argumentos": {
+                        "expediente_id": 1
+                    },
+                    "resumen": "Ficha Las Bambas, 3 fuentes oficiales, 6 hitos R01"
+                },
+                {
+                    "ronda": 2,
+                    "herramienta": "ver_vacios",
+                    "argumentos": {
+                        "expediente_id": 1
+                    },
+                    "resumen": "6 vacíos en 9 celdas"
+                },
+                {
+                    "ronda": 3,
+                    "herramienta": "buscar_cargos",
+                    "argumentos": {
+                        "nivel": "",
+                        "familia": "",
+                        "solo_sin_titular": false
+                    },
+                    "resumen": "14 cargos devueltos (SELECT)"
+                }
+            ],
+            "plan": {
+                "plan_r01": [
+                    {
+                        "paso": 1,
+                        "accion": "Registro: iniciar inscripción en el portal oficial de proveedores de Las Bambas",
+                        "cargo_o_canal": "https:\/\/www.lasbambas.com\/index.php\/proveedores (OFICIAL-02)",
+                        "pertinencia": "alta",
+                        "confianza": "Confirmado por el cliente",
+                        "afirmaciones_citadas": [
+                            "A002",
+                            "A004"
+                        ],
+                        "es_verificacion": false,
+                        "simulado": false
+                    },
+                    {
+                        "paso": 2,
+                        "accion": "Categoría: verificar el registro y la clasificación para productos FRP\/PRFV (rejillas, plataformas y tuberías) en el sistema",
+                        "cargo_o_canal": "DEMO-C4-66dd2cac1001a501e7e96585",
+                        "pertinencia": "alta",
+                        "confianza": "Confirmado por el cliente",
+                        "afirmaciones_citadas": [
+                            "DEMO-A4-52bb33cffaecb9c3689ce277"
+                        ],
+                        "es_verificacion": true,
+                        "simulado": true
+                    },
+                    {
+                        "paso": 3,
+                        "accion": "Interlocutor: verificar la titularidad y vigencia del contacto clave para la gestión de compras y abastecimiento de bienes",
+                        "cargo_o_canal": "DEMO-C05",
+                        "pertinencia": "alta",
+                        "confianza": "Pendiente o en conflicto",
+                        "afirmaciones_citadas": [
+                            "DEMO-A010"
+                        ],
+                        "es_verificacion": true,
+                        "simulado": true
+                    },
+                    {
+                        "paso": 4,
+                        "accion": "Presentación: remitir la propuesta técnica y comercial de rejillas, plataformas y tuberías FRP\/PRFV al canal y áreas correspondientes",
+                        "cargo_o_canal": "DEMO-C06",
+                        "pertinencia": "alta",
+                        "confianza": "Validado por el usuario",
+                        "afirmaciones_citadas": [
+                            "DEMO-A026"
+                        ],
+                        "es_verificacion": false,
+                        "simulado": true
+                    },
+                    {
+                        "paso": 5,
+                        "accion": "Evaluación: dar seguimiento a la revisión técnica de las especificaciones y normativas de los productos FRP\/PRFV con el área de compras y almacenes",
+                        "cargo_o_canal": "DEMO-C08",
+                        "pertinencia": "alta",
+                        "confianza": "Confirmado por el cliente",
+                        "afirmaciones_citadas": [
+                            "DEMO-A013"
+                        ],
+                        "es_verificacion": false,
+                        "simulado": true
+                    },
+                    {
+                        "paso": 6,
+                        "accion": "Solicitud de cotización: gestionar formalmente la recepción de la primera RFQ (Request for Quotation) para FRP\/PRFV a través de los canales oficiales establecidos",
+                        "cargo_o_canal": "https:\/\/www.lasbambas.com\/index.php\/proveedores (OFICIAL-02)",
+                        "pertinencia": "alta",
+                        "confianza": "Confirmado por el cliente",
+                        "afirmaciones_citadas": [
+                            "A002",
+                            "A004"
+                        ],
+                        "es_verificacion": false,
+                        "simulado": false
+                    }
+                ],
+                "vacios_que_limitan_el_plan": [
+                    "M-05 (Compras de bienes · Jefatura\/superintendencia): Todas las afirmaciones vigentes (1) están únicamente en «Pendiente o en conflicto»; falta evidencia confirmada por el cliente."
+                ],
+                "advertencia": "El plan no garantiza una solicitud de cotización."
+            }
+        }
+    }
+}

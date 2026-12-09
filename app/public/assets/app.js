@@ -17,3 +17,25 @@ document.querySelectorAll('select[required]').forEach(el => {
   el.addEventListener('invalid', () => el.classList.add('is-invalid'));
   el.addEventListener('change', () => el.classList.remove('is-invalid'));
 });
+// Día 5: botones rápidos de consulta, estado de carga y exportación PDF (sin JS inline por CSP).
+document.querySelectorAll('[data-fill-question]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = document.getElementById('pregunta-agente');
+    if (input) {
+      input.value = btn.dataset.fillQuestion || '';
+      input.focus();
+    }
+  });
+});
+document.querySelectorAll('[data-print-report]').forEach(btn => {
+  btn.addEventListener('click', () => window.print());
+});
+document.querySelectorAll('form').forEach(form => {
+  form.addEventListener('submit', () => {
+    const btn = form.querySelector('button[data-loading-label]');
+    if (btn && btn.dataset.loadingLabel) {
+      btn.textContent = btn.dataset.loadingLabel;
+      btn.disabled = true;
+    }
+  });
+});
