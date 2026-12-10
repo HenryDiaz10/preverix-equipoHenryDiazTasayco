@@ -197,6 +197,10 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
  if(isset($_GET['corregir'])&&!$old)throw new DomainException('No existe la afirmación.');
  if($old&&$old['es_historico'])throw new DomainException('Esta versión ya es histórica. Abre el detalle y corrige la actual.');
  $v=$d?:($old??[]);$sujeto=$old?($old['cargo_id']?'cargo:'.$old['cargo_id']:($old['persona_id']?'persona:'.$old['persona_id']:'organizacion:'.$old['organizacion_id'])):($d['sujeto']??$_GET['sujeto']??'cargo:1');
+ if(!$d&&!$old&&($_GET['preset']??'')==='a2') {
+  $v=['atributo'=>'observacion','fuente_id'=>4,'valor'=>'Analista de inventarios','texto_literal'=>'Analista de inventarios','localizador'=>'Listado sintético del escenario','fecha_dato'=>date('Y-m-d'),'estado_evidencia'=>'Confirmado por el cliente','vigencia'=>'vigente con evidencia'];
+  $d['motivo_version']='Prueba A2: evidencia confirmada por el cliente para celda M-09';
+ }
  $fuentes=query('SELECT * FROM fuente ORDER BY es_demo,id');
 ?>
 <div class="columns form-columns"><section class="panel"><div class="section-heading"><div><span class="eyebrow">P4 · ESCRITURA CON EVIDENCIA</span><h2><?=$old?'Corregir afirmación · v'.h($old['version']).' → v'.((int)$old['version']+1):'Registrar una afirmación'?></h2></div></div>

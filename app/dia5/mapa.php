@@ -169,7 +169,7 @@ $av = $auditoria['avance_matriz'];
             </td>
             <td>
               <a class="table-link" href="<?=h(url('detalle', ['tipo' => 'cargo', 'id' => $cg['id']]))?>">Ver evidencia (P3) →</a><br>
-              <a class="table-link" href="<?=h(url('afirmacion', ['sujeto' => 'cargo:' . $cg['id']]))?>">+ Registrar evidencia (P4)</a>
+              <a class="table-link" href="<?=h(url('afirmacion', array_filter(['sujeto' => 'cargo:' . $cg['id'], 'preset' => $celdaDetalle['celda'] === 'M-09' ? 'a2' : null])))?>">+ Registrar evidencia (P4)</a>
             </td>
           </tr>
         <?php endforeach; ?>
