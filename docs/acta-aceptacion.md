@@ -1,5 +1,22 @@
 # Acta de aceptación · PREVERIX PMV v1.0
 
+## Adenda de examen final EXF-0061 — 10 de diciembre de 2026
+
+La aceptación histórica de v1.0 que sigue abajo se conserva. Esta adenda registra las comprobaciones nuevas de la copia preparada dentro de `examen final`, con matrícula 2411080061:
+
+- PHPUnit: **29 pruebas, 68 aserciones, sin fallos**, incluido el JSON fijo de contactos de EXF-0061. Evidencia: [examen-final/phpunit.txt](examen-final/phpunit.txt). VR-9 se integró en `Verifier::process()` y registra descartes con VR-8.
+- Fuente `DEMO-F-EXF-0061`, consulta 2026-12-10, fecha del dato desconocida. Registro manual P4 de O1–O4, separado de la extracción real #18. Precisión anual del vínculo O2 (`fin_anio=2024`) y marca de vacante O1 sin titular. [Ocho verificaciones de integración](examen-final/integracion.json), 0 fallos y sin duplicación al repetir la carga.
+- INV-4 probado por INSERT directo: error **1048**, `Column 'fecha_consulta' cannot be null`. [Evidencia SQL](examen-final/rechazo_INV4.json).
+- Extracción Gemini real #18: 5 propuestas, 3 aceptadas y 2 descartadas. **Parcial semánticamente:** O2/O4 se rechazan por prefijo del sujeto, O3 se omite y se acepta una función basada en ubicación. Las salidas originales no se corrigieron. [Análisis](examen-final/respuestas.md#p2b--comparación-y-causas).
+- Agente: rechazo textual correcto de la solicitud de registrar a DEMO-P-11. Se corrigió el detector que no reconocía «Registra»; la conversación anterior conserva su indicador falso como evidencia del hallazgo.
+- Plan real #4: seis pasos, cinco vacíos coincidentes, contrato PHP válido, **no aceptado para ejecución comercial** por citas que no justifican semánticamente algunas acciones. [Auditoría](examen-final/auditoria_plan.json).
+- Permisos: el entorno XAMPP inspeccionado usaba root; **solo la copia del examen** pasa a `preverix_exf0061`, SELECT/INSERT/UPDATE. MCP conserva SELECT. [Antes](examen-final/inspeccion-inicial.json), [después](examen-final/permisos_locales_despues.json). La configuración del proyecto original y las cuentas de AlwaysData no se cambiaron.
+- Historial local inspeccionado: 21 commits al inicio; sin candidatos con formato de clave en búsquedas de prefijos Gemini/Groq, sin `.env` ni `app/config.local.php` versionados. [Resultado y alcance](examen-final/historial_resumen.json).
+
+**Pendiente de aceptación final del examen:** desplegar y verificar fuente/código en AlwaysData, SHOW GRANTS real del hosting, demostración pública en incógnito, grabación continua con voz del estudiante, push del commit/tag y publicación en Padlet. El sitio público observado aún tiene seis fuentes de semilla y no contiene EXF-0061. No se declara realizado el video ni la publicación.
+
+---
+
 **Proyecto:** PREVERIX — Inteligencia comercial verificable para oferta FRP/PRFV hacia Minera Las Bambas S.A. (Perú)
 **Responsable (equipo individual):** Henry Díaz Tasayco
 **Curso:** Inteligencia Artificial · VI ciclo · 2026-II · Universidad Nacional de Cañete

@@ -1,0 +1,16 @@
+{
+    "codigo": "EXF-0061",
+    "fecha": "2026-12-10T17:20:22-05:00",
+    "usuario": "preverix_exf0061@127.0.0.1",
+    "checks": {
+        "registro_manual_idempotente": true,
+        "O1_es_vacante": true,
+        "O1_sin_titular": true,
+        "O2_fin_anual_sin_inventar_fecha": true,
+        "O2_no_titular_actual_en_herramienta": true,
+        "O3_sugerido": true,
+        "O4_persona_sin_cargo": true,
+        "consulta_hoy_sin_fecha_dato": true
+    },
+    "fallos": 0
+}

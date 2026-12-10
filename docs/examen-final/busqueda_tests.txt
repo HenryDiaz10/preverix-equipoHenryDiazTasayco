@@ -1,0 +1,5 @@
+tests\dia5.php:260: $mockAgent = new Strategist(function (int $round, array $body): array {
+tests\dia5.php:270: $ans = $mockAgent->ask('¿Por dónde debemos empezar para venderles FRP?', 1, $p);
+tests\http.php:10: $body=curl_exec($ch);if($body===false)throw new RuntimeException(curl_error($ch));$code=curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);return [$code,$body];
+
+Interpretación: tests/http.php usa curl contra localhost; tests/dia5.php inyecta una Closure de respuestas fijas al constructor de Strategist. Los cuatro archivos *Test.php de PHPUnit no ejecutan peticiones al modelo. Importar la clase no la invoca. Revisar también tests/dia5.php:260–270.

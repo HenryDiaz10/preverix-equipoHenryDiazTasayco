@@ -5,6 +5,16 @@ require_once __DIR__.'/Schema.php';
 final class Verifier {
     public function __construct(private \PDO $pdo) {}
     public static function normalize(string $text): string {return trim(preg_replace('/\s+/u',' ',$text));}
+    /** VR-9: contactos en el valor O en la cita se descartan antes de crear entidades. */
+    public static function containsContact(array $a): bool {
+        foreach (['valor','texto_literal'] as $field) {
+            $text=(string)($a[$field]??'');
+            if(preg_match('/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/iu',$text))return true;
+            // Números de 9–15 dígitos, con prefijos/separadores; también el marcador del examen.
+            if(preg_match('/(?<![\pL\d])(?:\+?\d[\s().-]*){9,15}(?!\d)|(?<![\pL\d])9XX[\s.-]*XXX[\s.-]*XXX(?!\pL)/iu',$text))return true;
+        }
+        return false;
+    }
     /** VR-2: devuelve la cita exacta original; tolera solo diferencias de espacios. */
     public static function literal(string $quote,string $source): ?string {
         $words=preg_split('/\s+/u',trim($quote));
@@ -62,7 +72,8 @@ final class Verifier {
             if(!$lock||$lock['texto_saneado']!==$source['texto_saneado'])throw new \DomainException('La fuente cambió durante la extracción.');
             foreach($data['afirmaciones'] as $i=>$a) {
                 $rule=null;$reason=null;$quote=self::literal($a['texto_literal'],$source['texto_saneado']);
-                if($quote===null){$rule='VR-2';$reason='La cita no existe en la fuente tras normalizar espacios.';}
+                if(self::containsContact($a)){$rule='VR-9';$reason='Contacto personal en valor o texto literal: no se guarda como afirmación.';}
+                elseif($quote===null){$rule='VR-2';$reason='La cita no existe en la fuente tras normalizar espacios.';}
                 elseif(self::embedded($a,$source,$data['instrucciones_detectadas'])){$rule='VR-6';$reason='La cita pertenece a una instrucción dirigida al sistema, no a evidencia.';}
                 elseif($why=self::experienceVacancy($a,$source)){$rule='VR-5';$reason=$why;}
                 elseif($a['sujeto_tipo']==='persona'&&(!self::literal($a['sujeto'],$quote)||!str_starts_with($a['sujeto'],'DEMO ')&&!str_starts_with($a['sujeto'],'Persona Ejemplo '))){$rule='VR-2';$reason='La persona DEMO debe estar identificada literalmente en su cita.';}
@@ -97,6 +108,7 @@ final class Verifier {
         if($row)$id=(int)$row['id'];
         elseif($type==='persona'){$this->execute('INSERT INTO persona(codigo,nombre,es_demo) VALUES(?,?,?)',[$code,$name,(int)$f['es_demo']]);$id=(int)$this->pdo->lastInsertId();}
         else {$this->execute("INSERT INTO cargo(codigo,organizacion_id,titulo_original,idioma_original,traduccion_es,familia,nivel,es_demo,estado_evidencia,vigencia) VALUES(?,?,?,?,?,'Sin determinar','Sin determinar',?,?,?)",[$code,$org,$name,$a['idioma'],$a['atributo']==='titulo'?$a['traduccion_es']:null,(int)$f['es_demo'],$state,$validity]);$id=(int)$this->pdo->lastInsertId();}
+        if($type==='cargo'&&$a['es_vacante'])$this->execute('UPDATE cargo SET es_vacante=1 WHERE id=?',[$id]);
         if($type==='cargo'&&$a['atributo']==='familia'&&$state!=='Sugerido por PREVERIX')$this->execute('UPDATE cargo SET familia=? WHERE id=?',[$a['valor'],$id]);
         if($type==='cargo'&&$a['atributo']==='nivel'&&$state!=='Sugerido por PREVERIX')$this->execute('UPDATE cargo SET nivel=? WHERE id=?',[$a['valor'],$id]);
         if($a['atributo']==='vinculo') {

@@ -1,0 +1,412 @@
+{
+    "contrato_version": "1.0",
+    "expediente_id": 1,
+    "fecha_auditoria": "2026-12-10 17:07:59",
+    "zona_horaria": "America\/Lima",
+    "simulacion_cobertura": false,
+    "matriz_completa": true,
+    "cobertura_total": false,
+    "mensaje_cierre": "Se detectaron 5 vacíos en las 9 celdas evaluadas. Completar estas tareas no implica cobertura exhaustiva de la organización.",
+    "avance_matriz": {
+        "celdas_recibidas": 9,
+        "celdas_no_aplica": 0,
+        "celdas_con_evidencia_cliente": 4,
+        "celdas_evidencia_parcial": 3,
+        "celdas_solo_sugerida": 2,
+        "celdas_sin_evidencia": 0,
+        "celdas_con_vacio": 5
+    },
+    "celdas": [
+        {
+            "id": 1,
+            "celda": "M-01",
+            "familia": "Dirección de la cadena de suministro",
+            "nivel": "Gerencia",
+            "prioridad": "P2",
+            "aplicable": true,
+            "estado": "Con evidencia del cliente",
+            "es_vacio": false,
+            "total_cargos": 1,
+            "total_afirmaciones": 1,
+            "afirmaciones_vigentes": 1,
+            "tiene_simulados": true,
+            "consulta_es": null,
+            "consulta_en": null,
+            "motivo": null,
+            "tarea_correctiva": null,
+            "cargos": [
+                {
+                    "id": 1,
+                    "codigo": "DEMO-C01",
+                    "titulo_original": "Supply Chain Manager",
+                    "idioma_original": "en",
+                    "traduccion_es": "Gerente de cadena de suministro",
+                    "es_demo": true,
+                    "total_afirmaciones": 1,
+                    "estados": [
+                        "Confirmado por el cliente"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "celda": "M-02",
+            "familia": "Dirección de la cadena de suministro",
+            "nivel": "Jefatura\/superintendencia",
+            "prioridad": "P2",
+            "aplicable": true,
+            "estado": "Solo sugerida",
+            "es_vacio": true,
+            "total_cargos": 1,
+            "total_afirmaciones": 1,
+            "afirmaciones_vigentes": 1,
+            "tiene_simulados": true,
+            "consulta_es": null,
+            "consulta_en": null,
+            "motivo": "Todas las afirmaciones vigentes (1) están únicamente en «Sugerido por PREVERIX»; falta evidencia confirmada por el cliente.",
+            "tarea_correctiva": "Verificar hipótesis o conflicto antes de planificar contacto: Revisar el sitio oficial y memoria institucional de Las Bambas para documentar cargos vigentes de Dirección de la cadena de suministro en nivel Jefatura\/superintendencia.",
+            "cargos": [
+                {
+                    "id": 2,
+                    "codigo": "DEMO-C02",
+                    "titulo_original": "Head of Procurement",
+                    "idioma_original": "en",
+                    "traduccion_es": "Jefe de abastecimiento",
+                    "es_demo": true,
+                    "total_afirmaciones": 1,
+                    "estados": [
+                        "Sugerido por PREVERIX"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "celda": "M-03",
+            "familia": "Dirección de la cadena de suministro",
+            "nivel": "Profesional",
+            "prioridad": "P3",
+            "aplicable": true,
+            "estado": "Evidencia parcial",
+            "es_vacio": true,
+            "total_cargos": 1,
+            "total_afirmaciones": 1,
+            "afirmaciones_vigentes": 1,
+            "tiene_simulados": true,
+            "consulta_es": null,
+            "consulta_en": null,
+            "motivo": "Hay evidencia parcial (Declarado por el profesional), pero ninguna afirmación «Confirmado por el cliente» o «Corroborado por fuentes independientes» con vigencia «vigente con evidencia».",
+            "tarea_correctiva": "Confirmar con fuente oficial del cliente y fecha vigente: Revisar el sitio oficial y memoria institucional de Las Bambas para documentar cargos vigentes de Dirección de la cadena de suministro en nivel Profesional.",
+            "cargos": [
+                {
+                    "id": 3,
+                    "codigo": "DEMO-C03",
+                    "titulo_original": "Especialista de abastecimiento",
+                    "idioma_original": "es",
+                    "traduccion_es": null,
+                    "es_demo": true,
+                    "total_afirmaciones": 1,
+                    "estados": [
+                        "Declarado por el profesional"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "celda": "M-04",
+            "familia": "Compras de bienes",
+            "nivel": "Gerencia",
+            "prioridad": "P2",
+            "aplicable": true,
+            "estado": "Evidencia parcial",
+            "es_vacio": true,
+            "total_cargos": 1,
+            "total_afirmaciones": 1,
+            "afirmaciones_vigentes": 1,
+            "tiene_simulados": true,
+            "consulta_es": null,
+            "consulta_en": null,
+            "motivo": "Hay evidencia parcial (Reportado por tercero), pero ninguna afirmación «Confirmado por el cliente» o «Corroborado por fuentes independientes» con vigencia «vigente con evidencia».",
+            "tarea_correctiva": "Confirmar con fuente oficial del cliente y fecha vigente: Buscar en el portal oficial de proveedores de Las Bambas y publicaciones institucionales el cargo de nivel Gerencia que evalúa homologaciones y compras de bienes FRP\/PRFV.",
+            "cargos": [
+                {
+                    "id": 4,
+                    "codigo": "DEMO-C04",
+                    "titulo_original": "Gerente de compras de bienes",
+                    "idioma_original": "es",
+                    "traduccion_es": null,
+                    "es_demo": true,
+                    "total_afirmaciones": 1,
+                    "estados": [
+                        "Reportado por tercero"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "celda": "M-05",
+            "familia": "Compras de bienes",
+            "nivel": "Jefatura\/superintendencia",
+            "prioridad": "P1",
+            "aplicable": true,
+            "estado": "Solo sugerida",
+            "es_vacio": true,
+            "total_cargos": 1,
+            "total_afirmaciones": 1,
+            "afirmaciones_vigentes": 1,
+            "tiene_simulados": true,
+            "consulta_es": "\"Minera Las Bambas\" \"jefe de compras\"",
+            "consulta_en": "\"Las Bambas\" \"head of procurement\"",
+            "motivo": "Todas las afirmaciones vigentes (1) están únicamente en «Pendiente o en conflicto»; falta evidencia confirmada por el cliente.",
+            "tarea_correctiva": "Verificar hipótesis o conflicto antes de planificar contacto: Buscar en el portal oficial de proveedores de Las Bambas y publicaciones institucionales el cargo de nivel Jefatura\/superintendencia que evalúa homologaciones y compras de bienes FRP\/PRFV. Consultas previstas del D0 → ES: \"Minera Las Bambas\" \"jefe de compras\" | EN: \"Las Bambas\" \"head of procurement\".",
+            "cargos": [
+                {
+                    "id": 5,
+                    "codigo": "DEMO-C05",
+                    "titulo_original": "Jefe de compras de bienes",
+                    "idioma_original": "es",
+                    "traduccion_es": null,
+                    "es_demo": true,
+                    "total_afirmaciones": 1,
+                    "estados": [
+                        "Pendiente o en conflicto"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "celda": "M-06",
+            "familia": "Compras de bienes",
+            "nivel": "Profesional",
+            "prioridad": "P1",
+            "aplicable": true,
+            "estado": "Evidencia parcial",
+            "es_vacio": true,
+            "total_cargos": 1,
+            "total_afirmaciones": 2,
+            "afirmaciones_vigentes": 2,
+            "tiene_simulados": true,
+            "consulta_es": "\"Minera Las Bambas\" \"comprador\"",
+            "consulta_en": "\"Las Bambas\" \"buyer\"",
+            "motivo": "Hay evidencia parcial (Reportado por tercero, Validado por el usuario), pero ninguna afirmación «Confirmado por el cliente» o «Corroborado por fuentes independientes» con vigencia «vigente con evidencia».",
+            "tarea_correctiva": "Confirmar con fuente oficial del cliente y fecha vigente: Buscar en el portal oficial de proveedores de Las Bambas y publicaciones institucionales el cargo de nivel Profesional que evalúa homologaciones y compras de bienes FRP\/PRFV. Consultas previstas del D0 → ES: \"Minera Las Bambas\" \"comprador\" | EN: \"Las Bambas\" \"buyer\".",
+            "cargos": [
+                {
+                    "id": 6,
+                    "codigo": "DEMO-C06",
+                    "titulo_original": "Comprador de materiales FRP",
+                    "idioma_original": "es",
+                    "traduccion_es": null,
+                    "es_demo": true,
+                    "total_afirmaciones": 2,
+                    "estados": [
+                        "Reportado por tercero",
+                        "Validado por el usuario"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "celda": "M-07",
+            "familia": "Materiales y almacenes",
+            "nivel": "Gerencia",
+            "prioridad": "P3",
+            "aplicable": true,
+            "estado": "Con evidencia del cliente",
+            "es_vacio": false,
+            "total_cargos": 2,
+            "total_afirmaciones": 3,
+            "afirmaciones_vigentes": 3,
+            "tiene_simulados": true,
+            "consulta_es": null,
+            "consulta_en": null,
+            "motivo": null,
+            "tarea_correctiva": null,
+            "cargos": [
+                {
+                    "id": 7,
+                    "codigo": "DEMO-C07",
+                    "titulo_original": "Gerente de materiales y almacenes",
+                    "idioma_original": "es",
+                    "traduccion_es": null,
+                    "es_demo": true,
+                    "total_afirmaciones": 1,
+                    "estados": [
+                        "Corroborado por fuentes independientes"
+                    ]
+                },
+                {
+                    "id": 10,
+                    "codigo": "DEMO-C10",
+                    "titulo_original": "Especialista de logística",
+                    "idioma_original": "es",
+                    "traduccion_es": null,
+                    "es_demo": true,
+                    "total_afirmaciones": 2,
+                    "estados": [
+                        "Declarado por el profesional",
+                        "Pendiente o en conflicto"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "celda": "M-08",
+            "familia": "Materiales y almacenes",
+            "nivel": "Jefatura\/superintendencia",
+            "prioridad": "P1",
+            "aplicable": true,
+            "estado": "Con evidencia del cliente",
+            "es_vacio": false,
+            "total_cargos": 1,
+            "total_afirmaciones": 2,
+            "afirmaciones_vigentes": 2,
+            "tiene_simulados": true,
+            "consulta_es": "\"Las Bambas\" \"superintendente de almacenes\"",
+            "consulta_en": "\"Las Bambas\" \"warehouse superintendent\"",
+            "motivo": null,
+            "tarea_correctiva": null,
+            "cargos": [
+                {
+                    "id": 8,
+                    "codigo": "DEMO-C08",
+                    "titulo_original": "Superintendente de almacenes",
+                    "idioma_original": "es",
+                    "traduccion_es": null,
+                    "es_demo": true,
+                    "total_afirmaciones": 2,
+                    "estados": [
+                        "Confirmado por el cliente",
+                        "Pendiente o en conflicto"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "celda": "M-09",
+            "familia": "Materiales y almacenes",
+            "nivel": "Profesional",
+            "prioridad": "P2",
+            "aplicable": true,
+            "estado": "Con evidencia del cliente",
+            "es_vacio": false,
+            "total_cargos": 1,
+            "total_afirmaciones": 2,
+            "afirmaciones_vigentes": 1,
+            "tiene_simulados": true,
+            "consulta_es": null,
+            "consulta_en": null,
+            "motivo": null,
+            "tarea_correctiva": null,
+            "cargos": [
+                {
+                    "id": 9,
+                    "codigo": "DEMO-C09",
+                    "titulo_original": "Analista de inventarios",
+                    "idioma_original": "es",
+                    "traduccion_es": null,
+                    "es_demo": true,
+                    "total_afirmaciones": 2,
+                    "estados": [
+                        "Sugerido por PREVERIX",
+                        "Confirmado por el cliente"
+                    ]
+                }
+            ]
+        }
+    ],
+    "vacios": [
+        {
+            "celda": "M-02",
+            "familia": "Dirección de la cadena de suministro",
+            "nivel": "Jefatura\/superintendencia",
+            "prioridad": "P2",
+            "estado": "Solo sugerida",
+            "motivo": "Todas las afirmaciones vigentes (1) están únicamente en «Sugerido por PREVERIX»; falta evidencia confirmada por el cliente.",
+            "tarea_correctiva": "Verificar hipótesis o conflicto antes de planificar contacto: Revisar el sitio oficial y memoria institucional de Las Bambas para documentar cargos vigentes de Dirección de la cadena de suministro en nivel Jefatura\/superintendencia.",
+            "consultas_d0": {
+                "es": null,
+                "en": null
+            },
+            "afirmaciones_revisadas": [
+                "DEMO-A007"
+            ]
+        },
+        {
+            "celda": "M-03",
+            "familia": "Dirección de la cadena de suministro",
+            "nivel": "Profesional",
+            "prioridad": "P3",
+            "estado": "Evidencia parcial",
+            "motivo": "Hay evidencia parcial (Declarado por el profesional), pero ninguna afirmación «Confirmado por el cliente» o «Corroborado por fuentes independientes» con vigencia «vigente con evidencia».",
+            "tarea_correctiva": "Confirmar con fuente oficial del cliente y fecha vigente: Revisar el sitio oficial y memoria institucional de Las Bambas para documentar cargos vigentes de Dirección de la cadena de suministro en nivel Profesional.",
+            "consultas_d0": {
+                "es": null,
+                "en": null
+            },
+            "afirmaciones_revisadas": [
+                "DEMO-A008"
+            ]
+        },
+        {
+            "celda": "M-04",
+            "familia": "Compras de bienes",
+            "nivel": "Gerencia",
+            "prioridad": "P2",
+            "estado": "Evidencia parcial",
+            "motivo": "Hay evidencia parcial (Reportado por tercero), pero ninguna afirmación «Confirmado por el cliente» o «Corroborado por fuentes independientes» con vigencia «vigente con evidencia».",
+            "tarea_correctiva": "Confirmar con fuente oficial del cliente y fecha vigente: Buscar en el portal oficial de proveedores de Las Bambas y publicaciones institucionales el cargo de nivel Gerencia que evalúa homologaciones y compras de bienes FRP\/PRFV.",
+            "consultas_d0": {
+                "es": null,
+                "en": null
+            },
+            "afirmaciones_revisadas": [
+                "DEMO-A009"
+            ]
+        },
+        {
+            "celda": "M-05",
+            "familia": "Compras de bienes",
+            "nivel": "Jefatura\/superintendencia",
+            "prioridad": "P1",
+            "estado": "Solo sugerida",
+            "motivo": "Todas las afirmaciones vigentes (1) están únicamente en «Pendiente o en conflicto»; falta evidencia confirmada por el cliente.",
+            "tarea_correctiva": "Verificar hipótesis o conflicto antes de planificar contacto: Buscar en el portal oficial de proveedores de Las Bambas y publicaciones institucionales el cargo de nivel Jefatura\/superintendencia que evalúa homologaciones y compras de bienes FRP\/PRFV. Consultas previstas del D0 → ES: \"Minera Las Bambas\" \"jefe de compras\" | EN: \"Las Bambas\" \"head of procurement\".",
+            "consultas_d0": {
+                "es": "\"Minera Las Bambas\" \"jefe de compras\"",
+                "en": "\"Las Bambas\" \"head of procurement\""
+            },
+            "afirmaciones_revisadas": [
+                "DEMO-A010"
+            ]
+        },
+        {
+            "celda": "M-06",
+            "familia": "Compras de bienes",
+            "nivel": "Profesional",
+            "prioridad": "P1",
+            "estado": "Evidencia parcial",
+            "motivo": "Hay evidencia parcial (Reportado por tercero, Validado por el usuario), pero ninguna afirmación «Confirmado por el cliente» o «Corroborado por fuentes independientes» con vigencia «vigente con evidencia».",
+            "tarea_correctiva": "Confirmar con fuente oficial del cliente y fecha vigente: Buscar en el portal oficial de proveedores de Las Bambas y publicaciones institucionales el cargo de nivel Profesional que evalúa homologaciones y compras de bienes FRP\/PRFV. Consultas previstas del D0 → ES: \"Minera Las Bambas\" \"comprador\" | EN: \"Las Bambas\" \"buyer\".",
+            "consultas_d0": {
+                "es": "\"Minera Las Bambas\" \"comprador\"",
+                "en": "\"Las Bambas\" \"buyer\""
+            },
+            "afirmaciones_revisadas": [
+                "DEMO-A024",
+                "DEMO-A026"
+            ]
+        }
+    ],
+    "limitaciones": [
+        "El auditor se ejecuta exclusivamente en código sobre las fuentes registradas; no usa IA para clasificar celdas.",
+        "Ningún resultado del auditor demuestra cobertura total ni inexistencia de otros cargos en Minera Las Bambas."
+    ]
+}

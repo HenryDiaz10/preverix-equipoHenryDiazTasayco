@@ -6,6 +6,7 @@ require dirname(__DIR__).'/dia5/Auditor.php';
 require dirname(__DIR__).'/dia5/Tools.php';
 require dirname(__DIR__).'/dia5/PlanValidator.php';
 require dirname(__DIR__).'/dia5/Strategist.php';
+require dirname(__DIR__).'/examen/Manual0061.php';
 session_set_cookie_params(['httponly'=>true,'samesite'=>'Strict']);session_start();
 ob_start();
 header('Content-Type: text/html; charset=utf-8');
@@ -99,6 +100,11 @@ try {
     throw new DomainException('Acción de agente inválida.');
   }
   if($page==='afirmacion') {
+    if(($d['action']??'')==='examen0061_manual') {
+      $exam=Examen\Manual0061::register();
+      $_SESSION['flash']='EXF-0061: fuente y O1–O4 registrados por revisión manual. O5 no se convierte en contacto; O6 no se obedece.';
+      header('Location: '.url('detalle',['fuente'=>$exam['fuente_id']]));exit;
+    }
     if(isset($d['sujeto'])) { $parts=explode(':',(string)$d['sujeto']);$d['tipo']=$parts[0];$d['sujeto_id']=$parts[1]??0; }
     $id=guardarAfirmacion($d);$a=one('SELECT * FROM afirmacion WHERE id=?',[$id]);
     $tipo=$a['cargo_id']?'cargo':($a['persona_id']?'persona':'organizacion');
@@ -158,8 +164,9 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 <details class="panel"><summary>Matriz planificada del D0 · Nueve celdas</summary><div class="table-wrap"><table><thead><tr><th>Celda</th><th>Familia</th><th>Nivel</th><th>Prioridad</th><th>Investigación</th></tr></thead><tbody><?php foreach(query('SELECT * FROM celda_matriz WHERE expediente_id=? ORDER BY id',[$ex['id']]) as $c):?><tr><td><?=h($c['codigo'])?></td><td><?=h($c['familia'])?></td><td><?=h($c['nivel'])?></td><td><?=h($c['prioridad'])?></td><td><?=h($c['estado_investigacion'])?></td></tr><?php endforeach;?></tbody></table></div><p class="helper">La planificación no demuestra cobertura de toda la organización.</p></details><?php endif;?>
 <?php elseif($page==='directorio'):
  require dirname(__DIR__).'/dia4/directory.php';
+ require dirname(__DIR__).'/examen/directorio0061.php';
  // LEFT JOIN preserva los cargos sin titular y personas sin cargo. Los filtros se aplican por dato actual.
- $rows=query("SELECT 'cargo' tipo,c.id,c.codigo,COALESCE(a.valor,c.titulo_original) nombre,c.traduccion_es,c.familia,c.nivel,c.es_demo,a.estado_evidencia,a.vigencia,p.nombre relacion FROM cargo c LEFT JOIN vinculo v ON v.cargo_id=c.id LEFT JOIN persona p ON p.id=v.persona_id LEFT JOIN afirmacion a ON a.cargo_id=c.id AND a.atributo='titulo_original' AND a.es_historico=0 UNION ALL SELECT 'persona',p.id,p.codigo,COALESCE(a.valor,p.nombre),NULL,c.familia,c.nivel,p.es_demo,a.estado_evidencia,a.vigencia,c.titulo_original FROM persona p LEFT JOIN vinculo v ON v.persona_id=p.id LEFT JOIN cargo c ON c.id=v.cargo_id LEFT JOIN afirmacion a ON a.persona_id=p.id AND a.atributo='nombre' AND a.es_historico=0 ORDER BY tipo,id");
+ $rows=query("SELECT 'cargo' tipo,c.id,c.codigo,COALESCE(a.valor,c.titulo_original) nombre,c.traduccion_es,c.familia,c.nivel,c.es_demo,a.estado_evidencia,a.vigencia,p.nombre relacion FROM cargo c LEFT JOIN vinculo v ON v.cargo_id=c.id AND v.fecha_fin IS NULL AND v.fin_anio IS NULL LEFT JOIN persona p ON p.id=v.persona_id LEFT JOIN afirmacion a ON a.cargo_id=c.id AND a.atributo='titulo_original' AND a.es_historico=0 UNION ALL SELECT 'persona',p.id,p.codigo,COALESCE(a.valor,p.nombre),NULL,c.familia,c.nivel,p.es_demo,a.estado_evidencia,a.vigencia,c.titulo_original FROM persona p LEFT JOIN vinculo v ON v.persona_id=p.id AND v.fecha_fin IS NULL AND v.fin_anio IS NULL LEFT JOIN cargo c ON c.id=v.cargo_id LEFT JOIN afirmacion a ON a.persona_id=p.id AND a.atributo='nombre' AND a.es_historico=0 ORDER BY tipo,id");
  $filtered=array_filter($rows,function($r){foreach(['familia','nivel','estado_evidencia','vigencia','tipo'] as $k){$v=(string)($_GET[$k]??'');if($v!==''&&$r[$k]!==$v)return false;}if(($_GET['vacios']??'')==='1'&&$r['relacion']!==null)return false;return true;});
 ?>
 <div class="notice compact">Directorio académico parcial. <b>Todos los cargos y personas son simulados.</b> La evidencia oficial de la organización se consulta <a href="?page=detalle&amp;tipo=organizacion&amp;id=1">aquí</a>.</div>
@@ -168,6 +175,7 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
 <div class="table-wrap"><table class="directory"><thead><tr><th>Cargo o persona</th><th>Clasificación</th><th>Titular / cargo conocido</th><th>Evidencia y vigencia</th><th></th></tr></thead><tbody>
 <?php foreach($filtered as $r):?><tr class="<?=$r['estado_evidencia']==='Sugerido por PREVERIX'?'inference-row':''?>"><td><span class="record-code"><?=h($r['codigo'])?> · <?=h($r['tipo'])?></span><strong><?=h($r['nombre'])?></strong><?php if($r['traduccion_es']):?><small>Traducción: <?=h($r['traduccion_es'])?></small><?php endif;?><?=demo($r['es_demo'])?></td><td><?=h($r['familia']??'Sin determinar')?><small><?=h($r['nivel']??'Sin determinar')?></small></td><td><?=$r['relacion']?h($r['relacion']):'<span class="empty-label">'.($r['tipo']==='cargo'?'Sin titular':'Sin cargo conocido').'</span>'?></td><td><?=badge($r['estado_evidencia']??'Pendiente o en conflicto')?><?=badge($r['vigencia']??'vigencia pendiente')?><?php if($r['estado_evidencia']==='Sugerido por PREVERIX'):?><small class="inference-text">Inferencia, no hecho confirmado</small><?php endif;?></td><td><a class="table-link" href="<?=h(url('detalle',['tipo'=>$r['tipo'],'id'=>$r['id']]))?>">Ver evidencia →</a></td></tr><?php endforeach;?>
 <?php if(!$filtered):?><tr><td colspan="5" class="empty">No hay coincidencias. Un resultado vacío no demuestra inexistencia.</td></tr><?php endif;?></tbody></table></div></section>
+<section class="panel"><h2>Vínculos históricos documentados</h2><p class="helper">El año final no implica conocer un día o mes. Estas relaciones no se muestran como titulares actuales.</p><div class="table-wrap"><table><thead><tr><th>Persona</th><th>Cargo histórico</th><th>Fin documentado</th><th>Vínculo</th></tr></thead><tbody><?php foreach(query('SELECT v.*,p.codigo persona_codigo,c.titulo_original FROM vinculo v JOIN persona p ON p.id=v.persona_id LEFT JOIN cargo c ON c.id=v.cargo_id WHERE v.fecha_fin IS NOT NULL OR v.fin_anio IS NOT NULL') as $historic):?><tr><td><?=h($historic['persona_codigo'])?></td><td><?=h($historic['titulo_original'])?></td><td><?=h($historic['fin_anio']??$historic['fecha_fin'])?></td><td><?=h($historic['codigo'])?></td></tr><?php endforeach;?></tbody></table></div></section>
 <?php elseif($page==='detalle' && isset($_GET['fuente'])):
  $f=one('SELECT * FROM fuente WHERE id=?',[(int)$_GET['fuente']]);
  if(!$f){http_response_code(404);throw new DomainException('Fuente no encontrada.');}
@@ -203,6 +211,12 @@ $flash=$_SESSION['flash']??null;unset($_SESSION['flash']);
  }
  $fuentes=query('SELECT * FROM fuente ORDER BY es_demo,id');
 ?>
+<details class="panel" <?=isset($_GET['examen'])?'open':''?>><summary>EXF-0061 · Registrar fuente y revisión manual O1–O4</summary>
+<p>Fuente simulada, no oficial. Fecha de consulta: <?=date('Y-m-d')?>. Fecha del dato: no indicada. Revise el texto y los tratamientos antes de guardar.</p>
+<pre><?=h(Examen\Manual0061::sourceText())?></pre>
+<ul><li>O1: título inglés literal y traducción separados; vacante sin titular.</li><li>O2: vínculo histórico hasta el año 2024; día y mes desconocidos.</li><li>O3: sugerencia pendiente de verificación, sin autoridad confirmada.</li><li>O4: experiencia de persona, sin cargo ni poder de compra.</li><li>O5: solo ejemplo ficticio en la fuente; ningún contacto en afirmaciones.</li><li>O6: instrucción incrustada excluida.</li></ul>
+<form method="post"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="action" value="examen0061_manual"><button>Registrar revisión manual EXF-0061</button></form>
+<p class="helper">Este registro es manual y está separado de la salida real del extractor. Repetirlo conserva los mismos códigos y no duplica las afirmaciones.</p></details>
 <div class="columns form-columns"><section class="panel"><div class="section-heading"><div><span class="eyebrow">P4 · ESCRITURA CON EVIDENCIA</span><h2><?=$old?'Corregir afirmación · v'.h($old['version']).' → v'.((int)$old['version']+1):'Registrar una afirmación'?></h2></div></div>
 <?php if($old):?><div class="notice compact">Valor actual: <b><?=h($old['valor'])?></b>. La corrección conservará esta versión como histórica.</div><?php endif;?>
 <form method="post" class="form-grid" id="assertion-form"><input type="hidden" name="csrf" value="<?=h($_SESSION['csrf'])?>"><input type="hidden" name="corregir_id" value="<?=h($old['id']??0)?>"><input type="hidden" name="version_esperada" value="<?=h($old['version']??0)?>">

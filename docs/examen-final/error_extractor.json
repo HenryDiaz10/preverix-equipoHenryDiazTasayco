@@ -1,0 +1,6 @@
+{
+    "codigo": "EXF-0061",
+    "modo": "extractor",
+    "fecha": "2026-12-10T16:58:56-05:00",
+    "error": "No se pudo contactar al proveedor. Revisa conexión y certificado TLS; no se desactiva su validación. Ejecución #17."
+}

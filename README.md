@@ -1,5 +1,19 @@
 # PREVERIX · Versión `v1.0` · Calidad, seguridad, gobernanza y demostración (Día 6)
 
+## Examen final EXF-0061 — 10 de diciembre de 2026
+
+Matrícula 2411080061. Copia de trabajo preparada dentro de `examen final`. [Respuestas y evidencias](docs/examen-final/respuestas.md), [guion de grabación](docs/examen-final/guion_grabacion.md), [salida original del extractor](docs/examen-final/salida_extractor.json), [conversación real](docs/examen-final/agente.md) y [Plan R01 real no aceptado](docs/examen-final/plan_r01.json).
+
+Incluye VR-9 contra contactos en valores/citas, registro manual revisable P4 para O1–O4, vacante sin titular, año final de vínculo histórico sin inventar una fecha exacta y corrección del detector de «Registra». La suite del examen contiene 29 pruebas y 68 aserciones. La adenda del acta distingue pruebas locales y pendientes públicos.
+
+Para una base ya instalada, un administrador debe ejecutar `scripts/migrar-examen-0061.php` o los dos ALTER equivalentes antes de servir este código. La cuenta de aplicación mínima no tiene permiso ALTER. Para una instalación nueva, `schema.sql` ya contiene las columnas y `despliegue-demo.sql` está regenerado; no importar la semilla sobre una base con datos.
+
+Servidor de la copia: `php -S 127.0.0.1:8085 -t app/public`. P4: `http://127.0.0.1:8085/?page=afirmacion&examen=0061`. Las configuraciones `.env` y `app/config.local.php` siguen excluidas de Git. La fuente vive en la base; el tag no transporta automáticamente los datos locales al hosting.
+
+**Pendientes:** actualización y comprobación real de AlwaysData, video continuo con voz propia, push de commit/tag y publicación en Padlet. El historial del proyecto anterior se conserva debajo.
+
+---
+
 Equipo individual: **Henry Díaz Tasayco**. Cierre del Reto PREVERIX (Universidad Nacional de Cañete · Inteligencia Artificial · 2026-II). Sobre el PMV de los Días 2 a 5 se incorporan **24 pruebas unitarias en PHPUnit**, batería de **5 ataques adversarios (`ATQ-1`–`ATQ-5`)**, auditoría de seguridad OWASP + IA (`S1`–`S6`), ficha de gobernanza, paquete de despliegue público sin `root` y acta de aceptación trazable.
 
 ## Ejecutar la suite de pruebas PHPUnit (`F1`)

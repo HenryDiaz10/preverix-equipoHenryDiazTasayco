@@ -9,6 +9,8 @@ function migrateDia4(PDO $p): void {
         $s=$p->prepare('SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=? AND table_name=? AND column_name=?');$s->execute([$database,$table,$column]);
         if(!(int)$s->fetchColumn())$p->exec('ALTER TABLE `'.$table.'` ADD COLUMN `'.$column.'` '.$ddl);
     };
+    $add('vinculo','fin_anio','SMALLINT NULL CHECK (fin_anio IS NULL OR fin_anio BETWEEN 1900 AND 2100)');
+    $add('cargo','es_vacante','BOOLEAN NOT NULL DEFAULT 0 CHECK (es_vacante IN (0,1))');
     $add('fuente','tipo_fuente',"ENUM('oficial_cliente','declaracion_profesional','tercero') NOT NULL DEFAULT 'tercero'");
     $add('organizacion','es_demo','BOOLEAN NOT NULL DEFAULT 0');
     $add('organizacion','codigo','VARCHAR(40) NULL UNIQUE');

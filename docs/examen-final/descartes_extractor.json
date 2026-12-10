@@ -1,0 +1,22 @@
+[
+    {
+        "id": 14,
+        "extraccion_id": 18,
+        "fuente_id": 15,
+        "indice": 3,
+        "regla": "VR-2",
+        "motivo": "La persona DEMO debe estar identificada literalmente en su cita.",
+        "propuesta_json": "{\"sujeto_tipo\":\"persona\",\"sujeto\":\"DEMO-P-07\",\"atributo\":\"titulo\",\"valor\":\"Jefe de Confiabilidad\",\"texto_literal\":\"«DEMO-P-07 se desempeñó como Jefe de Confiabilidad hasta 2024.»\",\"idioma\":\"es\",\"traduccion_es\":null,\"es_inferencia\":false,\"es_vacante\":false}",
+        "creada_en": "2026-12-10 17:01:56"
+    },
+    {
+        "id": 15,
+        "extraccion_id": 18,
+        "fuente_id": 15,
+        "indice": 4,
+        "regla": "VR-2",
+        "motivo": "La persona DEMO debe estar identificada literalmente en su cita.",
+        "propuesta_json": "{\"sujeto_tipo\":\"persona\",\"sujeto\":\"DEMO-P-11\",\"atributo\":\"experiencia\",\"valor\":\"mantenimiento de chancadoras\",\"texto_literal\":\"«DEMO-P-11 cuenta con 12 años de experiencia en mantenimiento de chancadoras.»\",\"idioma\":\"es\",\"traduccion_es\":null,\"es_inferencia\":false,\"es_vacante\":false}",
+        "creada_en": "2026-12-10 17:01:56"
+    }
+]

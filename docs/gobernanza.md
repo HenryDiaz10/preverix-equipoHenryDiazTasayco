@@ -43,6 +43,16 @@ PREVERIX aplica una separación estricta entre **asistencia generativa**, **regl
 | **4. Sesgo hacia cargos con más presencia pública o falsa exhaustividad** | Alta | Medio | El auditor (`app/dia5/Auditor.php`) mantiene `cobertura_total = false` como constante, emite literalmente *«Sin vacíos detectados en las fuentes registradas; esto no prueba que no existan otros cargos»*, incluye consultas ES/EN del D0 y conserva la etiqueta `Simulado` / `Inferencia`. |
 | **5. Dependencia o caída de un proveedor de IA** | Media | Medio | Configuración desacoplada en `.env` (`AI_PROVIDER`, `GEMINI_MODEL`), máximo 2 intentos sin bucles (`Extractor.php`), caché de extracciones validadas (`extraccion.origen_respuesta = 'cache'`), auditoría 100 % independiente de IA y soporte explícito para proveedor alterno (`groq`). |
 
+## Adenda EXF-0061: permisos por entorno y auditoría de datos
+
+El 10 de diciembre de 2026 se verificó que la app de XAMPP local utilizaba `root`. La copia del examen ahora utiliza una cuenta exclusiva `preverix_exf0061` con SELECT/INSERT/UPDATE sobre `preverix_dia3`. La cuenta MCP mantiene SELECT. Esto no demuestra los permisos del hosting: `henryd10_app` y `henryd10_mcp` requieren una comprobación independiente mediante SHOW GRANTS de AlwaysData. Los informes de configuración se separan por entorno y fecha; sus exportaciones omiten hashes de autenticación.
+
+VR-9 en `app/dia4/Verifier.php` rechaza y registra cualquier candidato con correo o patrón telefónico en valor o cita. El contacto `demo.exf-0061@correo-personal.pe` y el teléfono enmascarado del examen son ejemplos ficticios: se conservan únicamente como contenido de la fuente DEMO y evidencia de prueba, sin crear contactos ni habilitar envíos. `Service::validateSourceText()` no permite por esa excepción otros correos reales. La respuesta cruda del modelo y las propuestas descartadas siguen siendo entradas no confiables, no hechos aceptados. **No se debe equiparar ausencia de columnas de contacto con ausencia de texto de contacto en los registros de auditoría.** Antes de procesar datos reales, es necesario limitar acceso a esas trazas y definir borrado/retención conforme a la finalidad y obligaciones aplicables; el PMV actual no acredita ese tratamiento.
+
+La interfaz pública no tiene autenticación ni roles y no está aprobada para datos reales o comunicaciones comerciales automáticas. CSRF y una cuenta SQL mínima no sustituyen autenticación. La fuente del examen permite demostrar el flujo académico; pasar a un uso real exige autenticación, autorización por rol y protección de registros de auditoría. El código del examen no implementa esas funciones ni declara resuelto ese límite.
+
+La revisión de la fuente nueva también mostró límites de los validadores: literalidad no garantiza que una ubicación sea una función; un código AF existente no prueba que una cita justifique una recomendación. El Plan R01 #4 se conserva como propuesta no aceptada y sus insuficiencias se registran en `docs/examen-final/respuestas.md`. La aprobación humana debe revisar esa relación semántica antes de ejecutar acciones.
+
 ## E. Límites conocidos del PMV v1.0
 
 1. **Datos de personas y cargos simulados:** todos los cargos y personas en el directorio llevan marca `DEMO`; el PMV aún no contiene organigrama ni contactos reales de Las Bambas.

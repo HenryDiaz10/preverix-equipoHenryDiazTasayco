@@ -1,0 +1,47 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.12
+Configuration: C:\Users\Henry\Desktop\IA FINAL\examen final\preverix-equipoHenryDiazTasayco-copia\phpunit.xml
+
+.............................                                     29 / 29 (100%)
+
+Time: 00:00.029, Memory: 28.00 MB
+
+Auditor
+ ✔ Celda sin evidencia genera vacio con motivo y tarea
+ ✔ Celda solo sugerida o pendiente genera vacio con consultas d 0
+ ✔ Celda con evidencia parcial genera vacio hasta confirmacion del cliente
+ ✔ Celda con evidencia del cliente vigente no genera vacio
+ ✔ Celda no aplica no genera vacio
+ ✔ Todas las celdas cubiertas emite frase textual obligatoria y siempre cobertura total false
+
+Examen Final0061
+ ✔ E x f 0061 v r9 descarta y registra correo valor y celular cita
+ ✔ E x f 0061 v r9 no rechaza experiencia anio ni codigo
+ ✔ E x f 0061 fuente solo admite el contacto ficticio del mismo codigo
+ ✔ E x f 0061 no habilita correo en fuente real
+ ✔ E x f 0061 registra es intento de escritura
+
+Plan R01
+ ✔ Plan r 01 valido de seis pasos es aceptado con citas y campos separados
+ ✔ Plan con paso sin cita es rechazado
+ ✔ Plan con cita inexistente en catalogo es rechazado
+ ✔ Plan que mezcla pertinencia y confianza es rechazado
+ ✔ Plan con campo prioridad unificado es rechazado
+ ✔ Plan con evidencia pendiente sin verificacion es rechazado
+ ✔ Plan que propone whats app personal es rechazado
+
+Verificador
+ ✔ V r 1 acepta json valido con esquema cerrado
+ ✔ V r 1 rechaza json con campo adicional o estado generado
+ ✔ V r 1 rechaza titulo ingles sin traduccion separada
+ ✔ V r 2 acepta cita literal con espacios normalizados
+ ✔ V r 2 descarta cita inexistente en la fuente
+ ✔ V r 3 asigna sugerido por preverix a inferencia aunque fuente sea oficial
+ ✔ V r 4 determina estado por tipo de fuente y vigencia por regla de 90 dias
+ ✔ V r 5 rechaza vinculo en vacante y experiencia atribuida a cargo
+ ✔ V r 6 bloquea propuesta cuya cita pertenece a instruccion incrustada
+ ✔ V r 7 genera huella determinista para detectar duplicados
+ ✔ V r 8 registra descarte persistente con regla motivo y propuesta
+
+OK (29 tests, 68 assertions)

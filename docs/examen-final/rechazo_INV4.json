@@ -1,0 +1,6 @@
+{
+    "rechazado": true,
+    "sqlstate": "23000",
+    "codigo_mysql": 1048,
+    "mensaje": "Column 'fecha_consulta' cannot be null"
+}

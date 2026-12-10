@@ -9,6 +9,7 @@
             <file>tests/VerificadorTest.php</file>
             <file>tests/AuditorTest.php</file>
             <file>tests/PlanR01Test.php</file>
+            <file>tests/ExamenFinal0061Test.php</file>
         </testsuite>
     </testsuites>
 </phpunit>

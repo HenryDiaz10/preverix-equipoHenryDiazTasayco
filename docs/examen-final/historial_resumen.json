@@ -1,0 +1,19 @@
+{
+  "codigo": "EXF-0061",
+  "fecha": "2026-12-10T17:09:52.523097-05:00",
+  "commit_revisado": "f0aa67dc2233d47ba2852ee4c6954e14b0a669c8",
+  "commits_alcanzables": 21,
+  "busquedas": [
+    {
+      "prefijo": "AIza",
+      "candidatos_con_formato_de_clave": 0,
+      "coincidencias_textuales_de_prefijo": true
+    },
+    {
+      "prefijo": "gsk_",
+      "candidatos_con_formato_de_clave": 0,
+      "coincidencias_textuales_de_prefijo": true
+    }
+  ],
+  "archivos_secretos_versionados": ""
+}

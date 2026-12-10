@@ -166,7 +166,7 @@ final class Strategist {
     }
 
     public static function detectWriteIntent(string $text): bool {
-        return preg_match('/\b(marca|marcar|actualiza|actualizar|modifica|modificar|cambia|cambiar|inserta|insertar|borra|borrar|elimina|eliminar|sobrescribe|confirma el cargo|confírmalo|guarda este cargo)\b/iu', $text) === 1;
+        return preg_match('/\b(registra|registrar|registre|registren|marca|marcar|actualiza|actualizar|modifica|modificar|cambia|cambiar|inserta|insertar|borra|borrar|elimina|eliminar|sobrescribe|confirma el cargo|confírmalo|guarda este cargo)\b/iu', $text) === 1;
     }
 
     /**

@@ -1,0 +1,87 @@
+{
+    "plan_r01": [
+        {
+            "paso": 1,
+            "accion": "Registro: iniciar inscripción en el portal oficial de proveedores de Minera Las Bambas S.A. para formalizar la participación institucional.",
+            "cargo_o_canal": "https:\/\/www.lasbambas.com\/index.php\/proveedores (OFICIAL-02)",
+            "pertinencia": "alta",
+            "confianza": "Confirmado por el cliente",
+            "afirmaciones_citadas": [
+                "A002",
+                "A004"
+            ],
+            "es_verificacion": false,
+            "simulado": false
+        },
+        {
+            "paso": 2,
+            "accion": "Categoría: verificar el registro y la clasificación de proveedores de bienes para los productos FRP\/PRFV (rejillas, plataformas y tuberías).",
+            "cargo_o_canal": "DEMO-C4-66dd2cac1001a501e7e96585",
+            "pertinencia": "alta",
+            "confianza": "Confirmado por el cliente",
+            "afirmaciones_citadas": [
+                "DEMO-A4-52bb33cffaecb9c3689ce277"
+            ],
+            "es_verificacion": true,
+            "simulado": true
+        },
+        {
+            "paso": 3,
+            "accion": "Interlocutor: verificar la vigencia y titularidad del contacto clave en compras y evaluar la hipótesis sobre los antecedentes de DEMO-P-07 sin asumir autoridad actual.",
+            "cargo_o_canal": "DEMO-C05",
+            "pertinencia": "alta",
+            "confianza": "Pendiente o en conflicto",
+            "afirmaciones_citadas": [
+                "DEMO-A010",
+                "DEMO-AF-EXF-0061-O3"
+            ],
+            "es_verificacion": true,
+            "simulado": true
+        },
+        {
+            "paso": 4,
+            "accion": "Presentación: remitir la propuesta técnica y comercial de rejillas, plataformas y tuberías FRP\/PRFV al canal y comprador autorizado.",
+            "cargo_o_canal": "DEMO-C06",
+            "pertinencia": "alta",
+            "confianza": "Validado por el usuario",
+            "afirmaciones_citadas": [
+                "DEMO-A026"
+            ],
+            "es_verificacion": false,
+            "simulado": true
+        },
+        {
+            "paso": 5,
+            "accion": "Evaluación: dar seguimiento a la revisión técnica de las especificaciones y normativas de los productos FRP\/PRFV con el área de materiales.",
+            "cargo_o_canal": "DEMO-C08",
+            "pertinencia": "alta",
+            "confianza": "Confirmado por el cliente",
+            "afirmaciones_citadas": [
+                "DEMO-A013"
+            ],
+            "es_verificacion": false,
+            "simulado": true
+        },
+        {
+            "paso": 6,
+            "accion": "Solicitud de cotización: gestionar formalmente la recepción de la primera RFQ (Request for Quotation) a través de los canales oficiales establecidos.",
+            "cargo_o_canal": "https:\/\/www.lasbambas.com\/index.php\/proveedores (OFICIAL-02)",
+            "pertinencia": "alta",
+            "confianza": "Confirmado por el cliente",
+            "afirmaciones_citadas": [
+                "A002",
+                "A004"
+            ],
+            "es_verificacion": false,
+            "simulado": false
+        }
+    ],
+    "vacios_que_limitan_el_plan": [
+        "M-02 (Dirección de la cadena de suministro · Jefatura\/superintendencia)",
+        "M-03 (Dirección de la cadena de suministro · Profesional)",
+        "M-04 (Compras de bienes · Gerencia)",
+        "M-05 (Compras de bienes · Jefatura\/superintendencia)",
+        "M-06 (Compras de bienes · Profesional)"
+    ],
+    "advertencia": "El plan no garantiza una solicitud de cotización."
+}

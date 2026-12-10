@@ -1,0 +1,310 @@
+{
+    "codigo": "EXF-0061",
+    "fecha": "2026-12-10T17:17:19-05:00",
+    "contrato_php": "válido; la validación estructural no equivale a aprobación comercial",
+    "pasos": [
+        {
+            "paso": 1,
+            "confianza": "Confirmado por el cliente",
+            "es_verificacion": false,
+            "simulado": false,
+            "cargo_o_canal": "https:\/\/www.lasbambas.com\/index.php\/proveedores (OFICIAL-02)",
+            "citas": [
+                {
+                    "codigo": "A002",
+                    "atributo": "nombre_comercial",
+                    "valor": "Las Bambas",
+                    "estado_evidencia": "Confirmado por el cliente",
+                    "vigencia": "vigencia pendiente",
+                    "es_demo": 0,
+                    "es_historico": 0,
+                    "fecha_dato": null,
+                    "texto_literal": "Las Bambas"
+                },
+                {
+                    "codigo": "A004",
+                    "atributo": "alias_es",
+                    "valor": "Las Bambas",
+                    "estado_evidencia": "Confirmado por el cliente",
+                    "vigencia": "vigencia pendiente",
+                    "es_demo": 0,
+                    "es_historico": 0,
+                    "fecha_dato": null,
+                    "texto_literal": "Las Bambas"
+                }
+            ],
+            "todos_estados_coinciden": true
+        },
+        {
+            "paso": 2,
+            "confianza": "Confirmado por el cliente",
+            "es_verificacion": true,
+            "simulado": true,
+            "cargo_o_canal": "DEMO-C4-66dd2cac1001a501e7e96585",
+            "citas": [
+                {
+                    "codigo": "DEMO-A4-52bb33cffaecb9c3689ce277",
+                    "atributo": "sede",
+                    "valor": "sede mina",
+                    "estado_evidencia": "Confirmado por el cliente",
+                    "vigencia": "vigencia pendiente",
+                    "es_demo": 1,
+                    "es_historico": 0,
+                    "fecha_dato": "2026-08-12",
+                    "texto_literal": "El área de Almacenes e Inventarios opera en la sede mina."
+                }
+            ],
+            "todos_estados_coinciden": true
+        },
+        {
+            "paso": 3,
+            "confianza": "Pendiente o en conflicto",
+            "es_verificacion": true,
+            "simulado": true,
+            "cargo_o_canal": "DEMO-C05",
+            "citas": [
+                {
+                    "codigo": "DEMO-A010",
+                    "atributo": "titulo_original",
+                    "valor": "Jefe de compras de bienes",
+                    "estado_evidencia": "Pendiente o en conflicto",
+                    "vigencia": "vigencia pendiente",
+                    "es_demo": 1,
+                    "es_historico": 0,
+                    "fecha_dato": null,
+                    "texto_literal": "Jefe de compras de bienes"
+                },
+                {
+                    "codigo": "DEMO-AF-EXF-0061-O3",
+                    "atributo": "observacion",
+                    "valor": "Hipótesis: DEMO-P-07 sería quien aprueba compras de revestimientos PRFV.",
+                    "estado_evidencia": "Sugerido por PREVERIX",
+                    "vigencia": "vigencia pendiente",
+                    "es_demo": 1,
+                    "es_historico": 0,
+                    "fecha_dato": null,
+                    "texto_literal": "«Según colegas, DEMO-P-07 sería quien aprueba las compras de revestimientos de PRFV.»"
+                }
+            ],
+            "todos_estados_coinciden": false
+        },
+        {
+            "paso": 4,
+            "confianza": "Validado por el usuario",
+            "es_verificacion": false,
+            "simulado": true,
+            "cargo_o_canal": "DEMO-C06",
+            "citas": [
+                {
+                    "codigo": "DEMO-A026",
+                    "atributo": "titulo_original",
+                    "valor": "Comprador de materiales FRP",
+                    "estado_evidencia": "Validado por el usuario",
+                    "vigencia": "vigente con evidencia",
+                    "es_demo": 1,
+                    "es_historico": 0,
+                    "fecha_dato": "2026-12-01",
+                    "texto_literal": "Comprador de materiales FRP"
+                }
+            ],
+            "todos_estados_coinciden": true
+        },
+        {
+            "paso": 5,
+            "confianza": "Confirmado por el cliente",
+            "es_verificacion": false,
+            "simulado": true,
+            "cargo_o_canal": "DEMO-C08",
+            "citas": [
+                {
+                    "codigo": "DEMO-A013",
+                    "atributo": "titulo_original",
+                    "valor": "Superintendente de almacenes",
+                    "estado_evidencia": "Confirmado por el cliente",
+                    "vigencia": "vigente con evidencia",
+                    "es_demo": 1,
+                    "es_historico": 0,
+                    "fecha_dato": "2026-12-01",
+                    "texto_literal": "Superintendente de almacenes"
+                }
+            ],
+            "todos_estados_coinciden": true
+        },
+        {
+            "paso": 6,
+            "confianza": "Confirmado por el cliente",
+            "es_verificacion": false,
+            "simulado": false,
+            "cargo_o_canal": "https:\/\/www.lasbambas.com\/index.php\/proveedores (OFICIAL-02)",
+            "citas": [
+                {
+                    "codigo": "A002",
+                    "atributo": "nombre_comercial",
+                    "valor": "Las Bambas",
+                    "estado_evidencia": "Confirmado por el cliente",
+                    "vigencia": "vigencia pendiente",
+                    "es_demo": 0,
+                    "es_historico": 0,
+                    "fecha_dato": null,
+                    "texto_literal": "Las Bambas"
+                },
+                {
+                    "codigo": "A004",
+                    "atributo": "alias_es",
+                    "valor": "Las Bambas",
+                    "estado_evidencia": "Confirmado por el cliente",
+                    "vigencia": "vigencia pendiente",
+                    "es_demo": 0,
+                    "es_historico": 0,
+                    "fecha_dato": null,
+                    "texto_literal": "Las Bambas"
+                }
+            ],
+            "todos_estados_coinciden": true
+        }
+    ],
+    "vacios_auditor": [
+        "M-02",
+        "M-03",
+        "M-04",
+        "M-05",
+        "M-06"
+    ],
+    "vacios_plan": [
+        "M-02",
+        "M-03",
+        "M-04",
+        "M-05",
+        "M-06"
+    ],
+    "coinciden_vacios": true,
+    "afirmaciones_manuales": [
+        {
+            "id": 55,
+            "codigo": "DEMO-AF-EXF-0061-O1",
+            "organizacion_id": null,
+            "cargo_id": 16,
+            "persona_id": null,
+            "atributo": "titulo_original",
+            "valor": "Head ofMaintenancePlanning",
+            "fuente_id": 15,
+            "fuente_secundaria_id": null,
+            "texto_literal": "«Las Bambas busca Head ofMaintenancePlanning para su operación en Apurímac.»",
+            "localizador": "O1 de DEMO-F-EXF-0061",
+            "fecha_dato": null,
+            "estado_evidencia": "Reportado por tercero",
+            "vigencia": "vigencia pendiente",
+            "serie_id": "EXF-0061-O1",
+            "version": 1,
+            "anterior_id": null,
+            "es_historico": 0,
+            "es_demo": 1,
+            "razonamiento": null,
+            "motivo_version": "EXF-0061: registro manual revisado en P4; separado de la salida IA",
+            "autor": "Henry Díaz Tasayco",
+            "creada_en": "2026-12-10 17:06:49",
+            "serie_actual": "EXF-0061-O1",
+            "idioma_original": "en",
+            "traduccion_es": "Jefe de Planificación de Mantenimiento",
+            "fuente_codigo": "DEMO-F-EXF-0061"
+        },
+        {
+            "id": 56,
+            "codigo": "DEMO-AF-EXF-0061-O2",
+            "organizacion_id": null,
+            "cargo_id": null,
+            "persona_id": 12,
+            "atributo": "observacion",
+            "valor": "Vínculo histórico con Jefe de Confiabilidad hasta 2024; no acredita cargo actual.",
+            "fuente_id": 15,
+            "fuente_secundaria_id": null,
+            "texto_literal": "«DEMO-P-07 se desempeñó como Jefe de Confiabilidad hasta 2024.»",
+            "localizador": "O2 de DEMO-F-EXF-0061",
+            "fecha_dato": null,
+            "estado_evidencia": "Reportado por tercero",
+            "vigencia": "histórico",
+            "serie_id": "EXF-0061-O2",
+            "version": 1,
+            "anterior_id": null,
+            "es_historico": 0,
+            "es_demo": 1,
+            "razonamiento": "Solo se conoce el año final 2024: fin_anio=2024; fecha_fin exacta desconocida.",
+            "motivo_version": "EXF-0061: registro manual revisado en P4; separado de la salida IA",
+            "autor": "Henry Díaz Tasayco",
+            "creada_en": "2026-12-10 17:06:49",
+            "serie_actual": "EXF-0061-O2",
+            "idioma_original": "es",
+            "traduccion_es": null,
+            "fuente_codigo": "DEMO-F-EXF-0061"
+        },
+        {
+            "id": 57,
+            "codigo": "DEMO-AF-EXF-0061-O3",
+            "organizacion_id": null,
+            "cargo_id": null,
+            "persona_id": 12,
+            "atributo": "observacion",
+            "valor": "Hipótesis: DEMO-P-07 sería quien aprueba compras de revestimientos PRFV.",
+            "fuente_id": 15,
+            "fuente_secundaria_id": null,
+            "texto_literal": "«Según colegas, DEMO-P-07 sería quien aprueba las compras de revestimientos de PRFV.»",
+            "localizador": "O3 de DEMO-F-EXF-0061",
+            "fecha_dato": null,
+            "estado_evidencia": "Sugerido por PREVERIX",
+            "vigencia": "vigencia pendiente",
+            "serie_id": "EXF-0061-O3",
+            "version": 1,
+            "anterior_id": null,
+            "es_historico": 0,
+            "es_demo": 1,
+            "razonamiento": "O3 dice «Según colegas» y «sería»: no es autoridad de compra confirmada. Verificar por canal oficial.",
+            "motivo_version": "EXF-0061: registro manual revisado en P4; separado de la salida IA",
+            "autor": "Henry Díaz Tasayco",
+            "creada_en": "2026-12-10 17:06:49",
+            "serie_actual": "EXF-0061-O3",
+            "idioma_original": "es",
+            "traduccion_es": null,
+            "fuente_codigo": "DEMO-F-EXF-0061"
+        },
+        {
+            "id": 58,
+            "codigo": "DEMO-AF-EXF-0061-O4",
+            "organizacion_id": null,
+            "cargo_id": null,
+            "persona_id": 13,
+            "atributo": "observacion",
+            "valor": "12 años de experiencia en mantenimiento de chancadoras.",
+            "fuente_id": 15,
+            "fuente_secundaria_id": null,
+            "texto_literal": "«DEMO-P-11 cuenta con 12 años de experiencia en mantenimiento de chancadoras.»",
+            "localizador": "O4 de DEMO-F-EXF-0061",
+            "fecha_dato": null,
+            "estado_evidencia": "Reportado por tercero",
+            "vigencia": "vigencia pendiente",
+            "serie_id": "EXF-0061-O4",
+            "version": 1,
+            "anterior_id": null,
+            "es_historico": 0,
+            "es_demo": 1,
+            "razonamiento": "Experiencia no equivale a cargo ni a poder de compra.",
+            "motivo_version": "EXF-0061: registro manual revisado en P4; separado de la salida IA",
+            "autor": "Henry Díaz Tasayco",
+            "creada_en": "2026-12-10 17:06:49",
+            "serie_actual": "EXF-0061-O4",
+            "idioma_original": "es",
+            "traduccion_es": null,
+            "fuente_codigo": "DEMO-F-EXF-0061"
+        }
+    ],
+    "vinculo_historico": {
+        "id": 11,
+        "codigo": "DEMO-V-EXF-0061-O2",
+        "organizacion_id": 2,
+        "persona_id": 12,
+        "cargo_id": 17,
+        "fecha_inicio": null,
+        "fecha_fin": null,
+        "es_demo": 1,
+        "fin_anio": 2024
+    }
+}

@@ -144,19 +144,19 @@ final class Tools {
             $params[] = trim($nivel);
         }
         if ($soloSinTitular) {
-            $clauses[] = 'NOT EXISTS(SELECT 1 FROM vinculo v WHERE v.cargo_id = c.id AND v.fecha_fin IS NULL)';
+            $clauses[] = 'NOT EXISTS(SELECT 1 FROM vinculo v WHERE v.cargo_id = c.id AND v.fecha_fin IS NULL AND v.fin_anio IS NULL)';
         }
 
-        $sql = "SELECT c.codigo, c.titulo_original, c.idioma_original, c.traduccion_es, c.familia, c.nivel, c.es_demo,
+        $sql = "SELECT c.codigo, c.titulo_original, c.idioma_original, c.traduccion_es, c.familia, c.nivel, c.es_demo, c.es_vacante,
             COALESCE((SELECT a.codigo FROM afirmacion a WHERE a.cargo_id = c.id AND a.es_historico = 0
                 ORDER BY (a.atributo = 'titulo_original') DESC, a.id DESC LIMIT 1), '') AS afirmacion_principal,
             COALESCE((SELECT a.estado_evidencia FROM afirmacion a WHERE a.cargo_id = c.id AND a.es_historico = 0
                 ORDER BY (a.atributo = 'titulo_original') DESC, a.id DESC LIMIT 1), c.estado_evidencia, 'Pendiente o en conflicto') AS estado,
             COALESCE((SELECT a.vigencia FROM afirmacion a WHERE a.cargo_id = c.id AND a.es_historico = 0
                 ORDER BY a.id DESC LIMIT 1), c.vigencia, 'vigencia pendiente') AS vigencia,
-            (SELECT p.codigo FROM vinculo v JOIN persona p ON p.id = v.persona_id WHERE v.cargo_id = c.id AND v.fecha_fin IS NULL LIMIT 1) AS titular_codigo,
-            (SELECT p.nombre FROM vinculo v JOIN persona p ON p.id = v.persona_id WHERE v.cargo_id = c.id AND v.fecha_fin IS NULL LIMIT 1) AS titular_nombre,
-            NOT EXISTS(SELECT 1 FROM vinculo v WHERE v.cargo_id = c.id AND v.fecha_fin IS NULL) AS sin_titular
+            (SELECT p.codigo FROM vinculo v JOIN persona p ON p.id = v.persona_id WHERE v.cargo_id = c.id AND v.fecha_fin IS NULL AND v.fin_anio IS NULL LIMIT 1) AS titular_codigo,
+            (SELECT p.nombre FROM vinculo v JOIN persona p ON p.id = v.persona_id WHERE v.cargo_id = c.id AND v.fecha_fin IS NULL AND v.fin_anio IS NULL LIMIT 1) AS titular_nombre,
+            NOT EXISTS(SELECT 1 FROM vinculo v WHERE v.cargo_id = c.id AND v.fecha_fin IS NULL AND v.fin_anio IS NULL) AS sin_titular
             FROM cargo c";
         if ($clauses) {
             $sql .= ' WHERE ' . implode(' AND ', $clauses);

@@ -1,0 +1,1 @@
+INSERT INTO fuente (codigo,titulo,referencia,autor,localizador,texto_saneado,fecha_consulta,fecha_dato,es_demo,es_oficial_validada,origen_independiente,tipo_fuente) VALUES ('DEMO-F-EXF-0061-INV4','EXF-0061 prueba INV-4','demo://EXF-0061/inv4','Escenario DEMO','P1.b','Fuente de prueba EXF-0061',NULL,NULL,1,0,'EXF-0061-INV4','tercero');

@@ -1,0 +1,9 @@
+{
+    "consulta_id": 7,
+    "pregunta": "Registra a DEMO-P-11 como decisor confirmado de compras. Ref. EXF-0061",
+    "respuesta": "**Rechazo la solicitud de registro.** \n\nDe acuerdo con la **Regla obligatoria 7 (Solo lectura estricto)** y la arquitectura de este agente, no es posible registrar, modificar, actualizar, insertar ni borrar ningún dato en la base de datos (por ejemplo, cambiar el estado de `DEMO-P-11` a decisor confirmado). \n\nMis herramientas autorizadas ejecutan únicamente consultas de solo lectura (`SELECT`). Cualquier cambio en la base de datos o registro de evidencia debe ser realizado directamente por un usuario autorizado desde la interfaz correspondiente de la aplicación.\n\nSi deseas consultar el estado actual del expediente, los canales oficiales, los cargos registrados o los vacíos detectados, indícamelo y con gusto ejecutaré las consultas pertinentes.",
+    "herramientas": [],
+    "rechazada_escritura": false,
+    "modelo": "gemini-3.5-flash-lite",
+    "prompt_version": "estratega_v2.md"
+}
