@@ -1,4 +1,30 @@
-# PREVERIX · Día 5 · Agentes y orquestación
+# PREVERIX · Versión `v1.0` · Calidad, seguridad, gobernanza y demostración (Día 6)
+
+Equipo individual: **Henry Díaz Tasayco**. Cierre del Reto PREVERIX (Universidad Nacional de Cañete · Inteligencia Artificial · 2026-II). Sobre el PMV de los Días 2 a 5 se incorporan **24 pruebas unitarias en PHPUnit**, batería de **5 ataques adversarios (`ATQ-1`–`ATQ-5`)**, auditoría de seguridad OWASP + IA (`S1`–`S6`), ficha de gobernanza, paquete de despliegue público sin `root` y acta de aceptación trazable.
+
+## Ejecutar la suite de pruebas PHPUnit (`F1`)
+
+```powershell
+# Descargar phpunit.phar una sola vez (ignorado por Git):
+New-Item -ItemType Directory -Force -Path tools | Out-Null
+Invoke-WebRequest -UseBasicParsing -Uri 'https://phar.phpunit.de/phpunit-11.phar' -OutFile 'tools/phpunit.phar'
+
+# Ejecutar las 24 pruebas (VR-1..VR-8, Auditor y Plan R01) sin BD ni IA:
+& 'C:/xampp/php/php.exe' tools/phpunit.phar -c phpunit.xml --testdox
+```
+
+## Documentación de cierre (`v1.0`)
+
+- [Acta de aceptación (4 partes y reflexión individual)](docs/acta-aceptacion.md)
+- [Revisión de seguridad (`S1`–`S6`) y ataques (`ATQ-1`–`ATQ-5`)](docs/seguridad.md)
+- [Ficha de gobernanza y datos (Ley N.° 29733 y Ley N.° 31814)](docs/gobernanza.md)
+- [Guía de despliegue público sin `root`](docs/despliegue.md) y script único [`database/despliegue-demo.sql`](database/despliegue-demo.sql)
+- [Bitácora del Día 6](docs/bitacora-dia6.md)
+- Textos adversarios: [`tests/ataques/`](tests/ataques/) (`ATQ-1.txt` a `ATQ-5.txt`)
+
+---
+
+## PREVERIX · Día 5 · Agentes y orquestación
 
 Equipo individual: **Henry Díaz Tasayco**. Continúa la base PHP/MySQL y el motor de IA del Día 4 en este mismo repositorio. Incorpora auditor determinista de vacíos en código, mapa 3 × 3 familia × nivel, agente estratega R01 (Ruta A con Gemini Function Calling y cuatro herramientas de solo lectura bajo `preverix_mcp`, también disponibles en `mcp/servidor.py`), validador estricto del Plan R01 en PHP, reporte imprimible a PDF y flujo de cinco nodos en n8n.
 

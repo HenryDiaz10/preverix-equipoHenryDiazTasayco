@@ -24,6 +24,7 @@ try {
     $resultado = Dia5\Auditor::auditar($pdo, $expedienteId, $simular);
     echo json_encode($resultado, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 } catch (Throwable $e) {
-    http_response_code(500);
-    echo json_encode(['error' => 'No se pudo ejecutar la auditoría: ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    error_log('PREVERIX api/auditoria error: ' . $e->getMessage());
+    http_response_code(503);
+    echo json_encode(['error' => 'Servicio de auditoría temporalmente no disponible.'], JSON_UNESCAPED_UNICODE);
 }

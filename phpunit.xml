@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         colors="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         stopOnFailure="false">
+    <testsuites>
+        <testsuite name="PREVERIX Calidad PMV v1.0">
+            <file>tests/VerificadorTest.php</file>
+            <file>tests/AuditorTest.php</file>
+            <file>tests/PlanR01Test.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>

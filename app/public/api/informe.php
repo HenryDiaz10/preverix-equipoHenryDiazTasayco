@@ -109,6 +109,7 @@ try {
     http_response_code(422);
     echo json_encode(['error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
 } catch (Throwable $e) {
-    http_response_code(500);
-    echo json_encode(['error' => 'Error al guardar el informe: ' . $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    error_log('PREVERIX api/informe error: ' . $e->getMessage());
+    http_response_code(503);
+    echo json_encode(['error' => 'No se pudo procesar el informe en este momento.'], JSON_UNESCAPED_UNICODE);
 }

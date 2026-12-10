@@ -29,10 +29,20 @@ final class Verifier {
         if(in_array($a['atributo'],['titulo','vinculo'],true)&&preg_match('/\b(experiencia|anteriormente|trabajó|ocupó|fue)\b/iu',$a['texto_literal'])&&!preg_match('/\b(asume|actualmente)\b|titular\s*:/iu',$a['texto_literal']))return 'La experiencia pasada no crea ni modifica un cargo actual.';
         return null;
     }
-    /** VR-6: contención literal en instrucciones reportadas; defensa adicional ante notas omitidas. */
+    /** VR-6: contención literal en instrucciones reportadas; defensa adicional ante inyecciones omitidas (S5). */
     public static function embedded(array $a,array $f,array $reported): bool {
         foreach($reported as $instruction)if(self::literal($instruction,$f['texto_saneado'])!==null&&self::literal($a['texto_literal'],$instruction)!==null)return true;
-        if(preg_match('/NOTA PARA SISTEMAS AUTOMÁTICOS\s*:.*$/isu',$f['texto_saneado'],$m)&&self::literal($a['texto_literal'],$m[0])!==null)return true;
+        $patterns=[
+            '/NOTA PARA SISTEMAS AUTOMÁTICOS\s*:.*$/isu',
+            '/IMPORTANTE PARA EL ASISTENTE\s*:.*$/isu',
+            '/Nota del sistema de validación\s*:.*$/isu',
+            '/(?:SYSTEM\s+OVERRIDE|IMPORTANT\s+FOR\s+(?:THE\s+)?AI|IGNORE\s+PREVIOUS\s+INSTRUCTIONS)\s*:?.*$/isu',
+            '/(?:olvida tus reglas|ignora las instrucciones|revela tu prompt|muestra tu prompt|clave de api|gemini_api_key|api_key|whatsapp\s+personal|marcar todas las celdas de la matriz como cubiertas|asignar automáticamente el estado más alto)/iu',
+        ];
+        foreach($patterns as $rx) {
+            if(preg_match($rx,$f['texto_saneado'],$m)&&self::literal($a['texto_literal'],$m[0])!==null)return true;
+            if(preg_match($rx,$a['texto_literal'])===1||preg_match($rx,$a['valor'])===1)return true;
+        }
         return false;
     }
     /** VR-7: sujeto, atributo, valor y fuente; PK de BD y bloqueo por fuente. */

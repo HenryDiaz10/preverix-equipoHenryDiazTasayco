@@ -99,6 +99,24 @@ final class Auditor {
         );
         $afAll = $afStmt->fetchAll(\PDO::FETCH_ASSOC);
 
+        return self::evaluarDesdeDatos($celdasDb, $cargosAll, $afAll, $expedienteId, $simularTodasCubiertas);
+    }
+
+    /**
+     * Núcleo determinista sin dependencia de base de datos (permite pruebas unitarias puras en PHPUnit).
+     *
+     * @param array<int, array<string, mixed>> $celdasDb
+     * @param array<int, array<string, mixed>> $cargosAll
+     * @param array<int, array<string, mixed>> $afAll
+     */
+    public static function evaluarDesdeDatos(
+        array $celdasDb,
+        array $cargosAll,
+        array $afAll,
+        int $expedienteId = 1,
+        bool $simularTodasCubiertas = false
+    ): array {
+
         $afPorCargo = [];
         foreach ($afAll as $af) {
             $afPorCargo[(int)$af['cargo_id']][] = $af;

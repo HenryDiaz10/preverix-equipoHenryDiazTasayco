@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 date_default_timezone_set('America/Lima');
+if (PHP_SAPI !== 'cli') { ini_set('display_errors', '0'); ini_set('log_errors', '1'); }
 const EVIDENCIAS = ['Confirmado por el cliente','Declarado por el profesional','Corroborado por fuentes independientes','Reportado por tercero','Sugerido por PREVERIX','Pendiente o en conflicto','Validado por el usuario'];
 const VIGENCIAS = ['vigente con evidencia','vigencia pendiente','histórico'];
 const FAMILIAS = ['Dirección de la cadena de suministro','Compras de bienes','Materiales y almacenes','Contratos','Sin determinar'];

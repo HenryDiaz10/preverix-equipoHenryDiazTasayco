@@ -43,6 +43,21 @@ final class PlanValidator {
      * @return array<string, mixed> Plan validado y normalizado
      */
     public static function validate(string $raw, \PDO $pdo): array {
+        $rows = $pdo->query('SELECT codigo, estado_evidencia, vigencia, es_demo, es_historico FROM afirmacion')->fetchAll(\PDO::FETCH_ASSOC);
+        $afByCode = [];
+        foreach ($rows as $r) {
+            $afByCode[(string)$r['codigo']] = $r;
+        }
+        return self::validateWithCatalog($raw, $afByCode);
+    }
+
+    /**
+     * Núcleo puro de validación del Plan R01 sin conexión a base de datos (pruebas unitarias PHPUnit).
+     *
+     * @param array<string, array<string, mixed>> $afByCode Catálogo de afirmaciones indexado por código
+     * @return array<string, mixed>
+     */
+    public static function validateWithCatalog(string $raw, array $afByCode): array {
         $jsonStr = self::extractJsonString($raw);
         try {
             $obj = json_decode($jsonStr, false, 64, JSON_THROW_ON_ERROR);
@@ -79,13 +94,6 @@ final class PlanValidator {
         }
         if (!preg_match('/no garantiza.*(cotizaci|rfq)/iu', $obj->advertencia)) {
             throw new \DomainException('Plan rechazado: la advertencia debe aclarar que el plan no garantiza una solicitud de cotización.');
-        }
-
-        // Cargar catálogo real de afirmaciones existentes (solo lectura).
-        $rows = $pdo->query('SELECT codigo, estado_evidencia, vigencia, es_demo, es_historico FROM afirmacion')->fetchAll(\PDO::FETCH_ASSOC);
-        $afByCode = [];
-        foreach ($rows as $r) {
-            $afByCode[(string)$r['codigo']] = $r;
         }
 
         $expectedStepKeys = ['paso', 'accion', 'cargo_o_canal', 'pertinencia', 'confianza', 'afirmaciones_citadas', 'es_verificacion', 'simulado'];

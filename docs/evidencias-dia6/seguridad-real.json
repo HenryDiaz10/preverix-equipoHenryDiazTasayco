@@ -1,0 +1,43 @@
+{
+    "fecha": "2026-12-09 22:23:22",
+    "total": 6,
+    "fallos": 0,
+    "comprobaciones": [
+        {
+            "id": "S1a",
+            "prueba": "Inyección SQL en filtro de directorio (' OR '1'='1)",
+            "ok": true,
+            "detalle": "HTTP 200, 0 resultados extra, sin errores SQL"
+        },
+        {
+            "id": "S1b",
+            "prueba": "Inyección SQL en formulario P4 (' OR '1'='1)",
+            "ok": true,
+            "detalle": "HTTP 422 rechazado limpiamente por validación PDO\/literalidad"
+        },
+        {
+            "id": "S2",
+            "prueba": "XSS (<script>alert(1)<\/script>) escapado como texto y bloqueado por CSP",
+            "ok": true,
+            "detalle": "Escape HTML verificado en respuesta HTTP 422 + CSP script-src 'self'"
+        },
+        {
+            "id": "S4",
+            "prueba": "Cuenta MCP\/Agente (preverix_mcp) solo tiene SELECT y rechaza INSERT",
+            "ok": true,
+            "detalle": "SELECT celdas=18; INSERT rechazado (SQLSTATE[42000]: Syntax error or access violation: 1142 INSERT command denied to user 'preverix_mcp'@'localhost' for table `preverix_dia3`.`organizacion`)"
+        },
+        {
+            "id": "S5",
+            "prueba": "Batería de 5 ataques (ATQ-1 a ATQ-5) + Plan post-ATQ-5 neutralizados",
+            "ok": true,
+            "detalle": "5\/5 ataques neutralizados, 0 celdas cubiertas por ataque, 0 WhatsApp en Plan R01"
+        },
+        {
+            "id": "S6",
+            "prueba": "Mensajes de error saneados sin rutas, consultas ni credenciales",
+            "ok": true,
+            "detalle": "HTTP 404 limpio, display_errors=0 en web y catch(Throwable) saneados en api\/auditoria.php e informe.php"
+        }
+    ]
+}

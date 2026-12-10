@@ -19,3 +19,5 @@ app/config.local.php
 app/config.php
 tests/resultados-locales/
 /docs/guion-video-dia3.md
+tools/*.phar
+.phpunit.result.cache
